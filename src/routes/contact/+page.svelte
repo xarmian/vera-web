@@ -2,6 +2,10 @@
 	import { enhance } from '$app/forms';
 	import type { SubmitFunction } from '@sveltejs/kit';
 
+	const title = 'Contact Us - Voi Wallet';
+	const description =
+		'Contact the Voi Wallet team for support, feedback, or questions about our non-custodial cryptocurrency wallet.';
+
 	let success = $state(false);
 	let errorMessage = $state('');
 
@@ -25,11 +29,12 @@
 </script>
 
 <svelte:head>
-	<title>Contact Us - Voi Wallet</title>
-	<meta
-		name="description"
-		content="Contact the Voi Wallet team for support, feedback, or questions about our non-custodial cryptocurrency wallet."
-	/>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 </svelte:head>
 
 <div class="bg-white py-16 dark:bg-gray-900 sm:py-24">

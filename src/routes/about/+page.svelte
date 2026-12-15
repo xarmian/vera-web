@@ -1,13 +1,18 @@
 <script lang="ts">
 	import Coast from '$lib/components/Coast.svelte';
+
+	const title = 'About Voi Wallet | Voi and Algorand';
+	const description =
+		'Learn how Voi Wallet keeps you in control of your accounts on Voi and Algorand with on-device keys, flexible signing, and open-source code.';
 </script>
 
 <svelte:head>
-	<title>About Voi Wallet | Voi and Algorand</title>
-	<meta
-		name="description"
-		content="Learn how Voi Wallet keeps you in control of your accounts on Voi and Algorand with on-device keys, flexible signing, and open-source code."
-	/>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 </svelte:head>
 
 <div class="site">

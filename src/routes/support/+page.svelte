@@ -1,14 +1,19 @@
 <script lang="ts">
 	import Coast from '$lib/components/Coast.svelte';
 	import { guides } from '$lib/guides';
+
+	const title = 'Support | Voi Wallet';
+	const description =
+		'Find help with accounts, recovery phrases, Ledger, rekeying, and air-gapped signing in Voi Wallet for Voi and Algorand.';
 </script>
 
 <svelte:head>
-	<title>Support | Voi Wallet</title>
-	<meta
-		name="description"
-		content="Find help with accounts, recovery phrases, Ledger, rekeying, and air-gapped signing in Voi Wallet for Voi and Algorand."
-	/>
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 </svelte:head>
 
 <div class="site">
