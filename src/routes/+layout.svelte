@@ -7,7 +7,7 @@
 
 	const image = 'https://getvoi.app/share-card.png';
 	const imageAlt =
-		'Voi Wallet for Voi and Algorand, with both network logos above a sailboat and lighthouse.';
+		'Voi Wallet: Voi and Algorand, one wallet. Both network logos over a coast scene with a lighthouse and a sailboat, and getvoi.app below.';
 	let { children } = $props();
 	let isMenuOpen = $state(false);
 	let menuButton: HTMLButtonElement;
