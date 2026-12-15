@@ -1,31 +1,7 @@
 <script lang="ts">
-	import { enhance } from '$app/forms';
-	import type { SubmitFunction } from '@sveltejs/kit';
-
 	const title = 'Contact Us - Voi Wallet';
 	const description =
 		'Contact the Voi Wallet team for support, feedback, or questions about our non-custodial cryptocurrency wallet.';
-
-	let success = $state(false);
-	let errorMessage = $state('');
-
-	const handleSubmit: SubmitFunction = () => {
-		return ({ formElement, result }) => {
-			success = result.type === 'success';
-			if (success) {
-				formElement.reset();
-				errorMessage = '';
-				setTimeout(() => {
-					success = false;
-				}, 5000);
-			} else {
-				errorMessage =
-					result.type === 'failure' && typeof result.data?.message === 'string'
-						? result.data.message
-						: 'We couldn’t send your message. Please email support@getvoi.app.';
-			}
-		};
-	};
 </script>
 
 <svelte:head>
@@ -100,115 +76,6 @@
 						</a>
 					</div>
 				</div>
-
-				<h2 class="mb-6 mt-12 text-2xl font-bold text-gray-900 dark:text-white">
-					Send us a message
-				</h2>
-
-				<form method="POST" action="?/contact" use:enhance={handleSubmit} class="space-y-6">
-					<div>
-						<label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-200"
-							>Name</label
-						>
-						<input
-							type="text"
-							name="name"
-							id="name"
-							required
-							class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 dark:border-gray-600"
-						/>
-					</div>
-
-					<div>
-						<label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200"
-							>Email</label
-						>
-						<input
-							type="email"
-							name="email"
-							id="email"
-							required
-							class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 dark:border-gray-600"
-						/>
-					</div>
-
-					<div>
-						<label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-200"
-							>Subject</label
-						>
-						<input
-							type="text"
-							name="subject"
-							id="subject"
-							required
-							class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 dark:border-gray-600"
-						/>
-					</div>
-
-					<div>
-						<label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-200"
-							>Message</label
-						>
-						<textarea
-							name="message"
-							id="message"
-							rows="5"
-							required
-							class="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 placeholder-gray-400 shadow-sm focus:border-primary-500 focus:outline-none focus:ring-primary-500 dark:border-gray-600"
-						></textarea>
-					</div>
-
-					<div>
-						<button
-							type="submit"
-							class="flex w-full justify-center rounded-md border border-transparent bg-primary-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
-						>
-							Send Message
-						</button>
-					</div>
-
-					{#if success}
-						<div class="border-l-4 border-green-400 bg-green-50 p-4 dark:bg-green-950">
-							<div class="flex">
-								<div class="flex-shrink-0">
-									<svg class="h-5 w-5 text-green-400" viewBox="0 0 20 20" fill="currentColor">
-										<path
-											fill-rule="evenodd"
-											d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-											clip-rule="evenodd"
-										/>
-									</svg>
-								</div>
-								<div class="ml-3">
-									<p class="text-sm text-green-700 dark:text-green-200">
-										Your message has been sent successfully. We'll get back to you soon.
-									</p>
-								</div>
-							</div>
-						</div>
-					{/if}
-
-					{#if errorMessage}
-						<div class="border-l-4 border-red-400 bg-red-50 p-4 dark:bg-red-950">
-							<div class="flex">
-								<div class="flex-shrink-0">
-									<svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
-										<path
-											fill-rule="evenodd"
-											d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-											clip-rule="evenodd"
-										/>
-									</svg>
-								</div>
-								<div class="ml-3">
-									<p class="text-sm text-red-700 dark:text-red-200">
-										{errorMessage}
-									</p>
-								</div>
-							</div>
-						</div>
-					{/if}
-				</form>
 
 				<div class="mt-12 border-t border-gray-200 pt-8 dark:border-gray-700">
 					<h2 class="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
