@@ -4,13 +4,13 @@ This repository contains the source code for the Voi Wallet website, built with 
 
 ## About Voi Wallet
 
-Vera Wallet is now **Voi Wallet**, a non-custodial cryptocurrency wallet built from scratch with React Native for the Voi Network. While purpose-built for Voi, it maintains AVM (Algorand Virtual Machine) compatibility with support for Algorand. As a non-custodial solution, users maintain complete control over their private keys and assets.
+**Voi Wallet** is an open-source, non-custodial mobile wallet for Voi and Algorand. Use the same address on both networks, switch in one tap, and keep your keys on your device. The app is available for iOS and Android.
 
 ## Features
 
 - Modern, responsive design
 - Informational pages (Privacy Policy, Terms of Service, Contact)
-- Contact form for user support and inquiries
+- Support guides for managing accounts and signing transactions
 - Integration with community platforms
 
 ## Tech Stack
@@ -23,18 +23,20 @@ Vera Wallet is now **Voi Wallet**, a non-custodial cryptocurrency wallet built f
 
 ### Prerequisites
 
-- Node.js (v16 or higher)
+- Node.js (v22)
 - npm or pnpm
 
 ### Installation
 
 1. Clone the repository
+
    ```
-   git clone https://github.com/yourusername/voi-wallet-web.git
-   cd voi-wallet-web
+   git clone https://github.com/xarmian/vera-web.git
+   cd vera-web
    ```
 
 2. Install dependencies
+
    ```
    npm install
    # or with pnpm
@@ -42,6 +44,7 @@ Vera Wallet is now **Voi Wallet**, a non-custodial cryptocurrency wallet built f
    ```
 
 3. Start the development server
+
    ```
    npm run dev
    # or with pnpm
@@ -53,6 +56,7 @@ Vera Wallet is now **Voi Wallet**, a non-custodial cryptocurrency wallet built f
 ## Building for Production
 
 1. Create a production build
+
    ```
    npm run build
    # or with pnpm
@@ -69,13 +73,12 @@ Vera Wallet is now **Voi Wallet**, a non-custodial cryptocurrency wallet built f
 ## Folder Structure
 
 ```
-voi-wallet-web/
+vera-web/
 ├── src/                   # Source files
 │   ├── routes/            # SvelteKit routes & pages
-│   ├── lib/               # Shared libraries and utilities
-│   └── components/        # Reusable Svelte components
+│   └── lib/               # Shared libraries and utilities
+│       └── components/    # Reusable Svelte components
 ├── static/                # Static assets
-├── tests/                 # Test files
 └── package.json           # Project dependencies
 ```
 
@@ -95,4 +98,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 - Email: support@voiwallet.io
 - Discord: [https://discord.gg/vnFbrJrHeW](https://discord.gg/vnFbrJrHeW)
-- Twitter: [@Voi_Net](https://twitter.com/Voi_Net)
+- X: [@Voi_Wallet](https://twitter.com/Voi_Wallet)
