@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Voi Wallet for Voi and Algorand</title>
+		<style>
+			body {
+				width: 1200px;
+				height: 630px;
+				margin: 0;
+				color: #101d41;
+				background: linear-gradient(#bedaff 9%, #daecff 42%, #fff3df 80%, #fcecd1);
+				font-family:
+					Inter,
+					-apple-system,
+					BlinkMacSystemFont,
+					'Segoe UI',
+					Arial,
+					sans-serif;
+				font-weight: 700;
+				text-align: center;
+			}
+			svg {
+				position: absolute;
+				inset: 0;
+				z-index: -1;
+			}
+			.brand,
+			.networks {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+			.brand {
+				padding-top: 76px;
+				gap: 0.55em;
+				font-size: 40px;
+				letter-spacing: -0.055em;
+			}
+			.brand span {
+				position: relative;
+				overflow: hidden;
+				width: 63px;
+				height: 71px;
+			}
+			.brand img {
+				position: absolute;
+				width: 202%;
+				top: -42%;
+				left: -52%;
+			}
+			h1 {
+				margin: 58px 0 0;
+				font-size: 114px;
+				line-height: 0.99;
+				color: #284bcb;
+				letter-spacing: -0.052em;
+				word-spacing: 0.035em;
+			}
+			.networks {
+				gap: 14px;
+				margin-bottom: 13px;
+				font-size: 66px;
+				color: #101d41;
+				letter-spacing: -0.055em;
+			}
+			.plus {
+				margin: 0 5px;
+				color: #415174;
+				font-size: 52px;
+				font-weight: 400;
+			}
+			.token {
+				display: grid;
+				place-items: center;
+				width: 64px;
+				height: 64px;
+				overflow: hidden;
+				border-radius: 50%;
+				background: #101322;
+			}
+			.token img {
+				width: 100%;
+			}
+			.token img[src$='svg'] {
+				width: 65%;
+				filter: invert(1);
+			}
+			p {
+				margin: 32px 0 0;
+				font-size: 36px;
+				letter-spacing: -0.035em;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="brand">
+			<span><img src="../static/android-chrome-512x512.png" alt="" /></span>Voi Wallet
+		</div>
+		<h1>
+			<span class="networks">
+				<span class="token"><img src="../static/images/voi-token.png" alt="" /></span>Voi
+				<span class="plus">+</span>
+				<span class="token"><img src="../static/images/algo-token.svg" alt="" /></span>Algorand
+			</span>
+			One wallet.
+		</h1>
+		<p>getvoi.app</p>
+
+		<!-- Daytime artwork adapted from the home page's Seascape and Coast components. -->
+		<svg width="1200" height="630" viewBox="0 0 1200 630" aria-hidden="true">
+			<defs>
+				<linearGradient id="sea" x2="0" y2="1">
+					<stop stop-color="#a9dfff" />
+					<stop offset=".36" stop-color="#70bbff" />
+					<stop offset="1" stop-color="#426eea" />
+				</linearGradient>
+				<linearGradient id="sun" x2="0" y2="1">
+					<stop stop-color="#fffdeb" />
+					<stop offset="1" stop-color="#fffdeb" stop-opacity=".3" />
+				</linearGradient>
+				<radialGradient id="glow">
+					<stop stop-color="#ffe5b8" stop-opacity=".95" />
+					<stop offset=".46" stop-color="#ffe5b8" stop-opacity=".6" />
+					<stop offset="1" stop-color="#ffe5b8" stop-opacity="0" />
+				</radialGradient>
+				<linearGradient id="jib" x1=".25" y1="0" x2=".82" y2=".96">
+					<stop stop-color="#28edff" />
+					<stop offset=".49" stop-color="#11b5f8" />
+					<stop offset="1" stop-color="#1764ef" />
+				</linearGradient>
+				<linearGradient id="mainsail" x1=".1" y1=".1" x2=".84" y2=".94">
+					<stop stop-color="#147aff" />
+					<stop offset=".5" stop-color="#2745ed" />
+					<stop offset="1" stop-color="#4920bd" />
+				</linearGradient>
+				<linearGradient id="fold" x1="0" y1="0" x2=".85" y2=".95">
+					<stop stop-color="#1bc3ff" />
+					<stop offset="1" stop-color="#2140dc" />
+				</linearGradient>
+				<linearGradient id="hull" x1="0" y1=".2" x2=".9" y2=".85">
+					<stop stop-color="#142267" />
+					<stop offset=".53" stop-color="#203491" />
+					<stop offset="1" stop-color="#070e45" />
+				</linearGradient>
+				<path id="spark" d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14" />
+				<path id="gull" d="M-24-7Q-8-7 0 1Q7-11 23-13Q8-6 1 7Q-7-2-24-7" />
+				<path id="cloud" d="M0 0l124-8 36-4 53-4 64-10 77-3-99 14 124-3-152 14 62 1-102 5z" />
+				<path
+					id="ripples"
+					d="M0 0l127-3L93 0zM80 9l137-3-47 3zm-132 17 85-2 46 2zm207-8 93 1-122 2zm-42 22 175-4-72 4zM19 51l97-4-34 4zM293 6l71-3-12 3z"
+				/>
+			</defs>
+			<ellipse cx="188" cy="418" rx="450" ry="407" fill="url(#glow)" />
+			<circle cx="168" cy="395" r="119" fill="url(#sun)" />
+			<g fill="white" opacity=".65">
+				<use href="#cloud" transform="translate(-84 179) rotate(4) scale(.95 .8)" />
+				<use href="#cloud" transform="translate(-20 194) rotate(3) scale(.5 .42)" />
+				<use href="#cloud" transform="translate(830 150) rotate(-4) scale(1.3 1.1)" />
+				<use href="#cloud" transform="translate(1000 162) rotate(-4) scale(.88 .55)" />
+				<use href="#cloud" transform="translate(10 380) scale(.9 .62)" />
+				<use href="#cloud" transform="translate(864 395) scale(1.2 .8)" />
+			</g>
+			<g fill="#475da2">
+				<use href="#gull" transform="translate(211 225) rotate(-7) scale(.9)" />
+				<use href="#gull" transform="translate(152 254) rotate(9) scale(.55)" />
+				<use href="#gull" transform="translate(252 270) rotate(-9) scale(.46)" />
+				<use href="#gull" transform="translate(928 199) rotate(-5) scale(.56)" />
+				<use href="#gull" transform="translate(966 176) rotate(8) scale(.39)" />
+			</g>
+			<path
+				fill="#c2bfeb"
+				d="M0 350l92 56 53-8 97 38 36-2 54 24 49 3 64 29 57 4 83 29 106-27 42-5 64-33 20 3 62-26 39 3 68-41 56 14 71-24 87-51V540H0Z"
+			/>
+			<path
+				fill="#929fe4"
+				d="M0 382l125 46 80 9 123 40 101 15 116 43h125l84-35 53-2 61-26 56 6 85-41 71-4 120-37V540H0Z"
+			/>
+			<path
+				fill="#657fd2"
+				d="M0 404l151 47 61 4 118 45 67 7 107 28h242l145-37 86-9 82-32 77-11 64-24V540H0Z"
+			/>
+			<g fill="#283d91" transform="translate(131 291) scale(1.45) translate(-1327 0)">
+				<path fill="#fafaff" d="m1310 108 9-73h17l9 73Z" />
+				<path d="M1315 69h25l2 14h-29zm3-28h20l2 15h-24zm-4-8h27v5h-27zm4-1V17l9-9 10 9v15z" />
+				<path fill="#ffdc86" d="M1321 20h13v11h-13z" />
+			</g>
+			<path
+				fill="#3457b1"
+				d="M0 416l45 14 51-2 26 9 36 3 28 24 41 7 56 32 35 6 51 31H0ZM1200 457l-38 21-47 8-47 34-81 20h213Z"
+			/>
+			<path fill="url(#sea)" d="M0 536H1200V630H0Z" />
+			<ellipse fill="url(#glow)" cx="197" cy="555" rx="244" ry="63" opacity=".55" />
+			<path
+				fill="#426eea"
+				opacity=".64"
+				d="M0 536h380l-169 6 69 4-207 8 114 6L0 566zm1200 0H943l149 7-64 4 172 9Z"
+			/>
+			<g fill="white" opacity=".73">
+				<use href="#ripples" x="75" y="561" />
+				<use href="#ripples" x="500" y="541" />
+				<use href="#ripples" x="830" y="577" />
+				<use href="#ripples" transform="translate(208 592) scale(1.75 .7)" />
+				<use href="#spark" transform="translate(294 582) scale(.65)" />
+				<use href="#spark" transform="translate(811 569) scale(.5)" />
+				<use href="#spark" transform="translate(1147 602) scale(.74)" />
+			</g>
+			<g transform="translate(352 140) scale(.65)">
+				<path
+					fill="#1728aa"
+					opacity=".45"
+					d="m856 646 330-7-44 11 76 2-103 6 43 3-197 4 44-6-138-1 158-7zm98 25 215-2-74 6 45 3-175 1 47-5zm35 15 158-3-41 6 96 2-182 5 48-6-177 1z"
+				/>
+				<g>
+					<path
+						stroke="#28398a"
+						stroke-width="1.4"
+						fill="none"
+						d="m879 625 120-478 204 440m-204-440 37 470"
+					/>
+					<path fill="#172880" d="m996 145 6 1 38 459-8 4z" />
+					<path fill="url(#mainsail)" d="M992 174Q945 416 811 593Q921 567 1028 572Z" />
+					<path
+						fill="#2015a2"
+						opacity=".65"
+						d="M992 174Q980 417 895 577L811 593Q937 563 1028 572Z"
+					/>
+					<path fill="url(#fold)" d="M992 174Q1031 407 938 576L1028 572Z" />
+					<path fill="#699dff" opacity=".56" d="M992 174Q953 395 843 549Q933 437 981 259Z" />
+					<path fill="url(#jib)" d="M1000 139Q1210 307 1199 553L1049 568Q1087 380 1000 139Z" />
+					<path fill="url(#fold)" d="M1000 139Q1132 348 1140 559L1049 568Q1087 380 1000 139Z" />
+					<path
+						fill="#163fd3"
+						opacity=".55"
+						d="M1000 139Q1104 378 1090 564L1049 568Q1087 380 1000 139Z"
+					/>
+					<path fill="#93faff" opacity=".74" d="M1000 139Q1189 311 1199 553Q1210 309 1000 139Z" />
+					<path
+						fill="none"
+						stroke="#c1eeff"
+						opacity=".32"
+						d="M875 492q68-17 145-17m-100-76q48-13 93-14m-62-62q31-8 57-8m51 165q64 0 137-10m-138-73q61 1 123-13m-132-58q52 0 111-13"
+					/>
+					<path fill="#1c307e" d="m825 591 205-21v6l-204 19zM894 618l73-20 31-13 78-5 61 20z" />
+					<path fill="#def4ff" d="m933 604 41-16 96-7 35 15-19 7z" />
+					<path
+						fill="#4476dc"
+						d="m960 596 22-7 15-1-1 6zm44-8 22-2v5l-23 2zm40-3 21-2 10 6-30 1z"
+					/>
+					<path fill="url(#hull)" d="M831 611Q1054 603 1227 571L1157 637Q1035 654 875 644Z" />
+					<path fill="#4164e5" d="M831 611Q1054 603 1227 571L1203 593Q1050 625 853 628Z" />
+					<path fill="#fff" d="M830 607Q1010 604 1234 566L1224 576Q1042 610 831 614Z" />
+					<path fill="#81dbff" d="M864 636Q1083 628 1203 594Q1090 632 864 639Z" />
+				</g>
+				<g fill="#fff">
+					<use href="#spark" transform="translate(1152 212) scale(1.45)" />
+					<use href="#spark" x="1186" y="175" />
+					<use href="#spark" transform="translate(1141 163) scale(.56)" />
+				</g>
+				<path
+					fill="#eefaff"
+					d="M515 650q215-1 302-10l-7-3 35 3 18-4 23 2 47 8 104-3-94 7-113-1-25 2zm507-5 101-10 38-8 18-8-10 8 35-6-23 9 54 1-99 10-46 1 33-4z"
+				/>
+			</g>
+		</svg>
+	</body>
+</html>
