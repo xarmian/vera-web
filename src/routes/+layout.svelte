@@ -2,9 +2,17 @@
 	import '../app.css';
 	import DarkModeToggle from '$lib/components/DarkModeToggle.svelte';
 	import { guides } from '$lib/guides';
+	import { jsonLdScript } from '$lib/jsonLd';
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 
+	const canonical = $derived('https://getvoi.app' + page.url.pathname);
+	const website = {
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		name: 'Voi Wallet',
+		url: 'https://getvoi.app/'
+	};
 	const image = 'https://getvoi.app/share-card.png';
 	const imageAlt =
 		'Voi Wallet: Voi and Algorand, one wallet. Both network logos over a coast scene with a lighthouse and a sailboat, and getvoi.app below.';
@@ -30,6 +38,9 @@
 </script>
 
 <svelte:head>
+	<link rel="canonical" href={canonical} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:locale" content="en_US" />
 	<meta property="og:site_name" content="Voi Wallet" />
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content={image} />
@@ -38,8 +49,11 @@
 	<meta property="og:image:type" content="image/png" />
 	<meta property="og:image:alt" content={imageAlt} />
 	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:site" content="@Voi_Wallet" />
 	<meta name="twitter:image" content={image} />
 	<meta name="twitter:image:alt" content={imageAlt} />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- The JSON-LD content is a constant. -->
+	{@html jsonLdScript(website)}
 </svelte:head>
 
 <svelte:window onkeydown={closeOnEscape} />

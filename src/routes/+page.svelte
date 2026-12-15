@@ -1,10 +1,26 @@
 <script lang="ts">
 	import Coast from '$lib/components/Coast.svelte';
 	import Seascape from '$lib/components/Seascape.svelte';
+	import { jsonLdScript } from '$lib/jsonLd';
 
 	const title = 'Voi Wallet | Mobile wallet for Voi and Algorand';
 	const description =
 		'Use one address on Voi and Algorand. Switch networks in one tap with Voi Wallet, an open-source, non-custodial wallet for iOS and Android.';
+	const mobileApplication = {
+		'@context': 'https://schema.org',
+		'@type': 'MobileApplication',
+		name: 'Voi Wallet',
+		url: 'https://getvoi.app/',
+		description,
+		operatingSystem: 'iOS, Android',
+		applicationCategory: 'FinanceApplication',
+		image: 'https://getvoi.app/android-chrome-512x512.png',
+		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+		sameAs: [
+			'https://apps.apple.com/us/app/voi-wallet/id6752960399',
+			'https://play.google.com/store/apps/details?id=com.voinetwork.wallet'
+		]
+	};
 </script>
 
 <svelte:head>
@@ -12,9 +28,10 @@
 	<meta name="description" content={description} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:url" content="https://getvoi.app/" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- The JSON-LD content is a constant. -->
+	{@html jsonLdScript(mobileApplication)}
 </svelte:head>
 
 {#snippet token(network: 'Voi' | 'Algorand')}
