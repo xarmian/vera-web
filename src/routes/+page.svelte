@@ -5,7 +5,6 @@
 	const title = 'Voi Wallet | Mobile wallet for Voi and Algorand';
 	const description =
 		'Use one address on Voi and Algorand. Switch networks in one tap with Voi Wallet, an open-source, non-custodial wallet for iOS and Android.';
-	const image = 'https://getvoi.app/android-chrome-512x512.png';
 </script>
 
 <svelte:head>
@@ -13,13 +12,9 @@
 	<meta name="description" content={description} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
-	<meta property="og:type" content="website" />
-	<meta property="og:image" content={image} />
 	<meta property="og:url" content="https://getvoi.app/" />
-	<meta name="twitter:card" content="summary" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
-	<meta name="twitter:image" content={image} />
 </svelte:head>
 
 {#snippet token(network: 'Voi' | 'Algorand')}
@@ -113,7 +108,8 @@
 			<h2 class="display">One address for both.</h2>
 			<p class="shared">
 				On both networks, you can opt in to standard assets, send and receive them, and check your
-				transaction history. Request payments with ARC-90 links or QR codes.
+				transaction history. Request payments with ARC-90 links or QR codes. Turn on an optional
+				fiat total across both networks.
 			</p>
 			<div class="networks">
 				<article>
@@ -130,8 +126,7 @@
 				<article>
 					<h3>{@render token('Algorand')}</h3>
 					<p>
-						Track your Algorand Standard Assets (ASAs). Turn on the optional fiat total to see your
-						Algorand and Voi balances together.
+						Use WalletConnect v1 to connect to older Algorand dApps that haven’t switched to v2.
 					</p>
 					<div>
 						<h4>Experimental, opt-in in Settings</h4>

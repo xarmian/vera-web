@@ -5,6 +5,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 
+	const image = 'https://getvoi.app/android-chrome-512x512.png';
 	let { children } = $props();
 	let isMenuOpen = $state(false);
 	let menuButton: HTMLButtonElement;
@@ -25,6 +26,14 @@
 		}
 	}
 </script>
+
+<svelte:head>
+	<meta property="og:site_name" content="Voi Wallet" />
+	<meta property="og:type" content="website" />
+	<meta property="og:image" content={image} />
+	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:image" content={image} />
+</svelte:head>
 
 <svelte:window onkeydown={closeOnEscape} />
 
