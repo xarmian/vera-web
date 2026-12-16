@@ -29,7 +29,7 @@
 	};
 	type Field = keyof typeof labels;
 
-	let form = $state({ ...defaults });
+	let form = $state<Form>({ ...defaults });
 	let touched = $state<Partial<Record<Field, boolean>>>({});
 	let attempted = $state(false);
 	let pasteStatus = $state('');

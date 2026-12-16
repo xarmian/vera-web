@@ -21,7 +21,7 @@
 			.map((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : '')).join(''))
 			.join('')
 	);
-	let tile: SVGSVGElement;
+	let tile = $state<SVGSVGElement>();
 	let copied = $state('');
 	let copiedUri = $state('');
 	let failure = $state('');
@@ -66,7 +66,7 @@
 	}
 
 	function download(format: 'png' | 'svg') {
-		if (!qr) return showErrors();
+		if (!qr || !tile) return showErrors();
 		const link = document.createElement('a');
 		link.download = `${form.network}-${form.type}.${format}`;
 		if (format === 'svg') {
