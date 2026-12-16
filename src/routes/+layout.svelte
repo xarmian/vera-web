@@ -23,6 +23,7 @@
 		['Home', '/'],
 		['Networks', '/#networks'],
 		['About', '/about'],
+		['QR codes', '/qr'],
 		['Support', '/support']
 	];
 
@@ -142,6 +143,7 @@
 				<h2>Wallet</h2>
 				<a href="/about">About</a>
 				<a href="/#networks">Networks</a>
+				<a href="/qr">QR code generator</a>
 				<a href="/#download">Download</a>
 			</div>
 			<div>
