@@ -72,6 +72,10 @@ test('asset payments require an ID and use the specified precision only for amou
 	const asset: Form = { ...payment, token: 'other', asset: '42' };
 	assert.equal(buildUri(asset).uri, base + '?asset=42');
 	assert.ok(buildUri({ ...asset, asset: 'xyz' }).errors.asset);
+	for (const id of ['0', '00', '9007199254740992', '18446744073709551616'])
+		assert.ok(buildUri({ ...asset, asset: id }).errors.asset);
+	for (const field of ['votefst', 'votelst', 'votekd'] as const)
+		assert.ok(buildUri({ ...online, [field]: '9007199254740992' }).errors[field]);
 	assert.ok(buildUri({ ...asset, amount: '1' }).errors.decimals);
 	assert.ok(buildUri({ ...asset, amount: '1', decimals: '20' }).errors.decimals);
 	assert.ok(buildUri({ ...asset, amount: '1.2', decimals: '0' }).errors.amount);

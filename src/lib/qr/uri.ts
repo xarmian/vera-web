@@ -76,12 +76,19 @@ function validChecksum(address: string) {
 
 type Errors = Partial<Record<keyof Form, string>>;
 
+/** The wallet reads IDs and rounds as JavaScript numbers, so larger ones would change. */
+function wholeNumber(value: string) {
+	return /^\d+$/.test(value) && Number.isSafeInteger(Number(value));
+}
+
 function paymentParams(form: Form, errors: Errors) {
 	const params: string[] = [];
 	const other = form.token === 'other';
 	let decimals = 6;
 	if (other) {
-		if (!/^\d+$/.test(form.asset)) errors.asset = 'Enter a numeric asset ID.';
+		// The wallet reads asset 0 as the network's own token.
+		if (!wholeNumber(form.asset) || Number(form.asset) === 0)
+			errors.asset = 'Enter a numeric asset ID above 0.';
 		if (form.amount || form.decimals) {
 			if (!/^\d+$/.test(form.decimals) || Number(form.decimals) > 19) {
 				errors.decimals = 'Enter a whole number from 0 to 19.';
@@ -146,7 +153,7 @@ function registrationParams(form: Form, errors: Errors) {
 		else errors[field] = `Enter a ${length}-byte key in base64 or base64url.`;
 	}
 	for (const field of ['votefst', 'votelst', 'votekd'] as const) {
-		if (!/^\d+$/.test(form[field])) errors[field] = 'Enter a whole number.';
+		if (!wholeNumber(form[field])) errors[field] = 'Enter a whole number.';
 		else params.push(field + '=' + form[field]);
 	}
 	if (!errors.votefst && !errors.votelst && BigInt(form.votefst) >= BigInt(form.votelst)) {
