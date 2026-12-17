@@ -106,7 +106,10 @@
 			{placeholder}
 			inputmode={mode}
 			bind:value={form[field]}
-			onblur={() => (touched[field] = true)}
+			onblur={() => {
+				form[field] = form[field].trim();
+				touched[field] = true;
+			}}
 			aria-invalid={!!error(field)}
 			aria-describedby={error(field) ? field + '-error' : undefined}
 		/>
@@ -247,6 +250,11 @@
 							{@render input('asset', 'Asset ID', 'numeric')}
 							{@render input('decimals', '0 to 19', 'numeric')}
 						</div>
+						{#if form.network === 'voi'}
+							<p>
+								For an ARC-200 token, Voi Wallet leaves the amount blank for the payer to enter.
+							</p>
+						{/if}
 					{/if}
 					{@render input('label', 'Name for the recipient')}
 					<div>
