@@ -23,10 +23,15 @@
 			"channel": "production"
 		},
 		{
-			"ids": ["01a29688-28f7-7bb7-865b-2e71ea61d619", "5c07b8f3-4cb4-416a-b9da-e0ea366923b7"],
+			"ids": [
+				"01a29688-28f7-7bb7-865b-2e71ea61d619",
+				"5c07b8f3-4cb4-416a-b9da-e0ea366923b7",
+				"01a2992e-a014-7ead-9cfa-885b815011e6",
+				"f1f64823-081a-4e52-b82d-f09b0c74badd"
+			],
 			"runtimeVersion": "0.3.2",
 			"createdAt": "2026-12-21T02:57:15Z",
-			"description": "0.3.2 preview test update (Android)",
+			"description": "0.3.2 preview test updates (Android)",
 			"channel": "preview"
 		}
 	],
