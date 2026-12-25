@@ -37,7 +37,12 @@
 			"channel": "preview"
 		},
 		{
-			"ids": ["01a2adc3-a58b-77df-9218-45b9425c71f2", "6a27f0af-79ce-4e05-b2d6-7648c9445e3b"],
+			"ids": [
+				"01a2adc3-a58b-77df-9218-45b9425c71f2",
+				"6a27f0af-79ce-4e05-b2d6-7648c9445e3b",
+				"01a2af0d-fe11-7905-8957-5c5f77b4db59",
+				"d5897acd-748b-43ff-acf2-806fb993bc0a"
+			],
 			"runtimeVersion": "0.3.3",
 			"createdAt": "2026-12-25T15:13:29Z",
 			"description": "0.3.3 preview test updates (Android)",
