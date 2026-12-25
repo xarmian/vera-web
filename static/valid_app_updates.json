@@ -35,6 +35,13 @@
 			"createdAt": "2026-12-21T02:57:15Z",
 			"description": "0.3.2 preview test updates (Android)",
 			"channel": "preview"
+		},
+		{
+			"ids": ["01a2adc3-a58b-77df-9218-45b9425c71f2", "6a27f0af-79ce-4e05-b2d6-7648c9445e3b"],
+			"runtimeVersion": "0.3.3",
+			"createdAt": "2026-12-25T15:13:29Z",
+			"description": "0.3.3 preview test updates (Android)",
+			"channel": "preview"
 		}
 	],
 	"revokedUpdates": []
