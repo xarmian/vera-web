@@ -1,4 +1,12 @@
 {
+	"redirects": [
+		{
+			"source": "/:path((?!\\.well-known/).*)",
+			"has": [{ "type": "host", "value": "www.getvoi.app" }],
+			"destination": "https://getvoi.app/:path",
+			"permanent": true
+		}
+	],
 	"headers": [
 		{
 			"source": "/.well-known/apple-app-site-association",
