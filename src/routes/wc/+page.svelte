@@ -1,93 +1,109 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
+	import { qrCode } from '$lib/qr/code';
+	import { readLink } from '$lib/walletconnect/link';
 
-	// Voi Wallet Chrome Extension ID (update this with the production ID)
 	const EXTENSION_ID = 'cijcldniodackbkgpoklfkohjhbkpnpc';
 
-	type Status = 'checking' | 'sending' | 'success' | 'no-extension' | 'error' | 'no-uri' | 'mobile';
+	type Status =
+		| 'checking'
+		| 'sending'
+		| 'success'
+		| 'mobile'
+		| 'phone'
+		| 'request'
+		| 'missing'
+		| 'invalid';
 
 	let status = $state<Status>('checking');
-	let errorMessage = $state('');
 	let wcUri = $state('');
-	let isMobile = $state(false);
+	let copyStatus = $state<'idle' | 'copied' | 'failed'>('idle');
+	let extensionAsked = $state(false);
+	let attempt = 0;
+	let extensionTimer: ReturnType<typeof setTimeout>;
+	let copyTimer: ReturnType<typeof setTimeout>;
 
 	onMount(() => {
-		if (!browser) return;
-
-		// Get URI from query params
-		const uri = $page.url.searchParams.get('uri');
-		if (uri) {
-			wcUri = decodeURIComponent(uri);
+		const link = readLink(page.url.searchParams);
+		if (link.kind === 'missing' || link.kind === 'invalid') {
+			status = link.kind;
+			return;
 		}
 
-		// Check if mobile
-		isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-
-		if (isMobile) {
+		wcUri = link.uri;
+		const mobile =
+			/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+			(navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+		if (mobile) {
 			status = 'mobile';
-			// On mobile, redirect to the app via deep link
-			if (wcUri) {
-				// Small delay to show the page before redirecting
-				setTimeout(() => {
-					window.location.href = wcUri;
-				}, 1500);
-			}
+			const redirect = setTimeout(openMobileApp, 1500);
+			return () => clearTimeout(redirect);
+		}
+
+		if (link.kind === 'request') {
+			status = 'request';
 			return;
 		}
 
-		if (!wcUri) {
-			status = 'no-uri';
-			return;
-		}
-
-		// Try to send to extension
 		tryConnectToExtension();
+		return () => {
+			attempt++;
+			clearTimeout(extensionTimer);
+			clearTimeout(copyTimer);
+		};
 	});
 
-	function tryConnectToExtension() {
-		if (typeof chrome === 'undefined' || !chrome.runtime) {
-			status = 'no-extension';
-			return;
-		}
+	function openMobileApp() {
+		window.location.href = wcUri;
+	}
 
-		status = 'sending';
+	function tryConnectToExtension() {
+		const current = ++attempt;
+		clearTimeout(copyTimer);
+		copyStatus = 'idle';
 
 		try {
-			chrome.runtime.sendMessage(
+			const runtime = typeof chrome === 'undefined' ? undefined : chrome?.runtime;
+			if (!runtime) {
+				status = 'phone';
+				return;
+			}
+
+			extensionAsked = true;
+			status = 'sending';
+			// A late acknowledgment still counts until another attempt starts.
+			extensionTimer = setTimeout(() => {
+				if (current === attempt) status = 'phone';
+			}, 3000);
+			runtime.sendMessage<{ received?: boolean }>(
 				EXTENSION_ID,
-				{
-					type: 'WALLETCONNECT_URI',
-					uri: wcUri
-				},
-				(response: { received?: boolean } | undefined) => {
-					if (chrome.runtime.lastError) {
-						// Extension not installed or not responding
-						status = 'no-extension';
-						errorMessage = chrome.runtime.lastError.message || 'Extension not found';
-					} else if (response && response.received) {
-						status = 'success';
-					} else {
-						status = 'no-extension';
-					}
+				{ type: 'WALLETCONNECT_URI', uri: wcUri },
+				(response) => {
+					const error = runtime.lastError;
+					if (current !== attempt) return;
+					clearTimeout(extensionTimer);
+					status = !error && response?.received ? 'success' : 'phone';
 				}
 			);
-		} catch (e) {
-			status = 'error';
-			errorMessage = e instanceof Error ? e.message : 'Unknown error';
+		} catch {
+			clearTimeout(extensionTimer);
+			status = 'phone';
 		}
 	}
 
-	function copyToClipboard() {
-		if (browser && wcUri) {
-			navigator.clipboard.writeText(wcUri);
-		}
-	}
-
-	function openMobileApp() {
-		if (wcUri) {
-			window.location.href = wcUri;
+	async function copyToClipboard() {
+		const current = attempt;
+		try {
+			await navigator.clipboard.writeText(wcUri);
+			if (current !== attempt) return;
+			copyStatus = 'copied';
+			clearTimeout(copyTimer);
+			copyTimer = setTimeout(() => (copyStatus = 'idle'), 2000);
+		} catch {
+			if (current !== attempt) return;
+			clearTimeout(copyTimer);
+			copyStatus = 'failed';
 		}
 	}
 </script>
@@ -97,10 +113,31 @@
 	<meta name="description" content="Connect your dApp to Voi Wallet via WalletConnect" />
 </svelte:head>
 
+{#snippet storeLinks()}
+	<div class="flex justify-center gap-3 pt-2">
+		<a
+			href="https://apps.apple.com/us/app/voi-wallet/id6752960399"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-sm text-primary-600 hover:underline dark:text-primary-400"
+		>
+			Get on App Store
+		</a>
+		<span class="text-gray-300 dark:text-gray-600">|</span>
+		<a
+			href="https://play.google.com/store/apps/details?id=com.voinetwork.wallet"
+			target="_blank"
+			rel="noopener noreferrer"
+			class="text-sm text-primary-600 hover:underline dark:text-primary-400"
+		>
+			Get on Google Play
+		</a>
+	</div>
+{/snippet}
+
 <section class="flex min-h-[80vh] items-center justify-center bg-white dark:bg-gray-900">
 	<div class="container mx-auto px-4 py-16">
 		<div class="mx-auto max-w-md text-center">
-			<!-- Logo -->
 			<div class="mb-8">
 				<img src="/android-chrome-192x192.png" alt="Voi Wallet" class="mx-auto h-20 w-20" />
 			</div>
@@ -161,85 +198,74 @@
 						>
 							Open Voi Wallet
 						</button>
-						<div class="flex justify-center gap-3 pt-2">
-							<a
-								href="https://apps.apple.com/us/app/voi-wallet/id6752960399"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="text-sm text-primary-600 hover:underline dark:text-primary-400"
-							>
-								Get on App Store
-							</a>
-							<span class="text-gray-300 dark:text-gray-600">|</span>
-							<a
-								href="https://play.google.com/store/apps/details?id=com.voinetwork.wallet"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="text-sm text-primary-600 hover:underline dark:text-primary-400"
-							>
-								Get on Google Play
-							</a>
-						</div>
+						{@render storeLinks()}
 					</div>
 				</div>
-			{:else if status === 'no-extension'}
+			{:else if status === 'phone'}
+				{@const qr = qrCode(wcUri)}
 				<div class="space-y-6">
-					<div
-						class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-yellow-100 dark:bg-yellow-900/30"
+					<div class="space-y-2">
+						<h1 class="text-2xl font-bold text-gray-900 dark:text-white">
+							Connect with your phone
+						</h1>
+						<p class="text-gray-500 dark:text-gray-400">
+							Scan this code with Voi Wallet to connect.
+						</p>
+					</div>
+					<svg
+						class="mx-auto aspect-square h-auto w-full max-w-72 rounded-2xl"
+						viewBox={`0 0 ${qr.size} ${qr.size}`}
+						shape-rendering="crispEdges"
+						role="img"
+						aria-label="QR code to connect Voi Wallet"
 					>
-						<svg
-							class="h-8 w-8 text-yellow-600 dark:text-yellow-400"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
+						<rect width="100%" height="100%" fill="white" />
+						<path fill="#101d41" d={qr.path} />
+					</svg>
+					<ol class="space-y-2 text-left text-gray-700 dark:text-gray-300">
+						<li>Open Voi Wallet on your phone.</li>
+						<li>On the Home screen, tap the QR code button at the top right.</li>
+						<li>Scan this code, then approve the connection.</li>
+					</ol>
+					<div class="space-y-2">
+						<button
+							onclick={copyToClipboard}
+							class="btn btn-primary w-full rounded-lg px-6 py-3 font-medium dark:text-white"
 						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-							/>
-						</svg>
-					</div>
-					<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Extension Not Found</h1>
-					<p class="text-gray-500 dark:text-gray-400">
-						The Voi Wallet browser extension doesn't appear to be installed, or it's not responding.
-					</p>
-
-					<div class="space-y-3 rounded-lg bg-gray-50 p-4 dark:bg-gray-800">
-						<p class="text-sm font-medium text-gray-700 dark:text-gray-300">Options:</p>
-
-						<a
-							href="/#download"
-							class="btn btn-primary block w-full rounded-lg px-6 py-3 text-center font-medium dark:text-white"
-						>
-							Download Voi Wallet
-						</a>
-
-						{#if wcUri}
-							<div class="relative">
-								<p class="mb-2 text-xs text-gray-500 dark:text-gray-400">
-									Or copy the connection URI:
-								</p>
-								<div class="flex gap-2">
-									<input
-										type="text"
-										value={wcUri}
-										readonly
-										class="flex-1 truncate rounded border border-gray-300 bg-white p-2 text-xs text-gray-900 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
-									/>
-									<button
-										onclick={copyToClipboard}
-										class="rounded bg-gray-200 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-300 dark:bg-gray-600 dark:text-gray-200 dark:hover:bg-gray-500"
-									>
-										Copy
-									</button>
-								</div>
-							</div>
+							<span aria-live="polite">
+								{copyStatus === 'copied' ? 'Copied!' : 'Copy connection link'}
+							</span>
+						</button>
+						{#if copyStatus === 'failed'}
+							<p role="alert" class="text-sm text-red-600 dark:text-red-400">
+								Could not copy the link. Allow clipboard access and try again.
+							</p>
 						{/if}
+						<p class="text-sm text-gray-500 dark:text-gray-400">
+							Can't scan it? Copy the link and paste it in the wallet's scanner.
+						</p>
 					</div>
+					<p class="text-sm text-gray-500 dark:text-gray-400">
+						Connection codes expire after a few minutes. If this one stops working, go back to the
+						dApp and connect again.
+					</p>
+					<div>
+						<p class="mb-0 text-sm text-gray-500 dark:text-gray-400">Don't have Voi Wallet yet?</p>
+						{@render storeLinks()}
+					</div>
+					{#if extensionAsked}
+						<p class="text-sm text-gray-500 dark:text-gray-400">
+							Using the browser extension?
+							<button
+								onclick={tryConnectToExtension}
+								class="min-h-11 px-1 text-primary-600 shadow-none hover:underline dark:text-primary-400"
+							>
+								Try again
+							</button>
+						</p>
+					{/if}
 				</div>
-			{:else if status === 'no-uri'}
+			{:else}
 				<div class="space-y-4">
 					<div
 						class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 dark:bg-gray-800"
@@ -258,46 +284,30 @@
 							/>
 						</svg>
 					</div>
-					<h1 class="text-2xl font-bold text-gray-900 dark:text-white">No Connection URI</h1>
-					<p class="text-gray-500 dark:text-gray-400">
-						This page is used to connect dApps to Voi Wallet. No connection URI was provided.
-					</p>
-					<a
-						href="/"
-						class="btn btn-primary mt-4 inline-block rounded-lg px-6 py-3 font-medium dark:text-white"
-					>
-						Go to Homepage
-					</a>
-				</div>
-			{:else if status === 'error'}
-				<div class="space-y-4">
-					<div
-						class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-red-100 dark:bg-red-900/30"
-					>
-						<svg
-							class="h-8 w-8 text-red-600 dark:text-red-400"
-							fill="none"
-							viewBox="0 0 24 24"
-							stroke="currentColor"
+					{#if status === 'missing'}
+						<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Nothing to connect yet</h1>
+						<p class="text-gray-500 dark:text-gray-400">
+							This page connects dApps to Voi Wallet. Open a dApp, choose Voi Wallet there, and it
+							brings you back here.
+						</p>
+						<a
+							href="/"
+							class="btn btn-primary mt-4 inline-block rounded-lg px-6 py-3 font-medium dark:text-white"
 						>
-							<path
-								stroke-linecap="round"
-								stroke-linejoin="round"
-								stroke-width="2"
-								d="M6 18L18 6M6 6l12 12"
-							/>
-						</svg>
-					</div>
-					<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Connection Error</h1>
-					<p class="text-gray-500 dark:text-gray-400">
-						{errorMessage || 'An error occurred while trying to connect to Voi Wallet.'}
-					</p>
-					<button
-						onclick={tryConnectToExtension}
-						class="btn btn-primary mt-4 rounded-lg px-6 py-3 font-medium dark:text-white"
-					>
-						Try Again
-					</button>
+							Go to Homepage
+						</a>
+					{:else if status === 'invalid'}
+						<h1 class="text-2xl font-bold text-gray-900 dark:text-white">This link doesn't work</h1>
+						<p class="text-gray-500 dark:text-gray-400">
+							It's incomplete or no longer supported. Go back to the dApp and connect again.
+						</p>
+					{:else}
+						<h1 class="text-2xl font-bold text-gray-900 dark:text-white">Check Voi Wallet</h1>
+						<p class="text-gray-500 dark:text-gray-400">
+							A dApp is waiting for you to review something. Open Voi Wallet on the device you
+							connected with.
+						</p>
+					{/if}
 				</div>
 			{/if}
 		</div>
