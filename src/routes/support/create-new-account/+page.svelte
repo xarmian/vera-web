@@ -96,59 +96,29 @@
 					</div>
 				</div>
 
-				<h2>Types of Wallets</h2>
+				<h2>One Phrase per Account</h2>
 
-				<p>There are two types of wallets available:</p>
+				<p>
+					Each account you create gets its own 25-word recovery phrase. See
+					<a
+						href="/support/passphrase#which-accounts"
+						class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+						>which accounts a phrase restores</a
+					>.
+				</p>
 
-				<div class="my-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-					<div
-						class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
-					>
-						<h3 class="text-lg font-medium text-gray-900 dark:text-white">
-							Universal Wallets (BIP-39)
-						</h3>
-						<p class="text-gray-600 dark:text-gray-300">
-							Universal wallets follow the BIP-39 HD Wallets standard for managing cryptocurrency
-							private keys using a single, secure 24-word seed phrase. They organize keys
-							hierarchically, allowing one seed phrase to generate multiple addresses across
-							different blockchains. This simplifies backups (just one phrase to store) and enhances
-							security.
-						</p>
-					</div>
-
-					<div
-						class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
-					>
-						<h3 class="text-lg font-medium text-gray-900 dark:text-white">25-Word Wallets</h3>
-						<p class="text-gray-600 dark:text-gray-300">
-							This is the original wallet type that uses a 25-word mnemonic phrase. Each account has
-							its own unique recovery phrase that must be backed up separately. These accounts are
-							compatible with all Voi Network tools and services.
-						</p>
-					</div>
-				</div>
-
-				<h2>Creating Your First Wallet</h2>
-
-				<p>If you're new to Voi Wallet and don't have any accounts yet, follow these steps:</p>
+				<h2>Creating Your First Account</h2>
 
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">Open the Voi Wallet app</strong> and select "I want to
-							create a wallet"
+							Open Voi Wallet and tap <strong class="dark:text-white">Create New Account</strong>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Select "Create a new wallet"</strong> from the options
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white"
-								>View and securely store your recovery passphrase</strong
-							>
+							Write down all <strong class="dark:text-white">25 words</strong> of your recovery phrase
+							in order.
 						</p>
 						<div
 							class="my-3 border-l-4 border-red-400 bg-red-50 p-4 dark:border-red-700 dark:bg-red-900/20"
@@ -172,12 +142,11 @@
 								</div>
 								<div class="ml-3">
 									<p class="text-sm text-red-700 dark:text-red-300">
-										<strong class="dark:text-red-300">Critical Step:</strong> Write down your
-										recovery passphrase and store it in a secure location. This is the only way to
-										recover your account if you lose access to your device. For more guidance, see
-										our
+										<strong class="dark:text-red-300">Critical Step:</strong> Keep your recovery
+										phrase somewhere safe. You'll need it to recover this account if you lose your
+										device. See our
 										<a href="/support/passphrase" class="text-red-700 underline dark:text-red-300"
-											>Recovery Passphrase</a
+											>Recovery Phrase</a
 										> guide.
 									</p>
 								</div>
@@ -186,66 +155,62 @@
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Verify your recovery passphrase</strong> by entering specific
-							words when prompted
+							Tap <strong class="dark:text-white">I've Saved My Recovery Phrase</strong>.
 						</p>
 					</li>
 					<li>
-						<p>
-							<strong class="dark:text-white">Name your account</strong> - this name is only visible
-							to you and is not stored on the blockchain
-						</p>
+						<p>Answer a short quiz about the words.</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Set up security features</strong> such as a PIN Code or
-							Biometric Authentication
+							On the <strong class="dark:text-white">Security Setup</strong> screen, name your account
+							if you like. Choose a 6-digit PIN or a passphrase to unlock the app. You can also turn
+							on biometrics.
 						</p>
 						<div
 							class="my-3 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
 						>
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Tip:</strong> We recommend enabling all security
-								features available for your device. Note that your PIN code only protects access to the
-								app on your current device and cannot be used to recover your accounts.
+								<strong class="dark:text-primary-300">Tip:</strong> Your PIN unlocks the app on this
+								device. You can't use it to recover your account.
 							</p>
 						</div>
 					</li>
 				</ol>
 
-				<p>
-					Your new account is now ready to use in Voi Wallet. You can find it on your Home Screen,
-					where you can fund it or explore the Voi ecosystem.
-				</p>
-
-				<h2>Adding a New Account to Your Existing Wallet</h2>
-
-				<p>If you already have accounts in Voi Wallet and want to add another one:</p>
+				<h2>Creating Another Account</h2>
 
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">From the Home Screen</strong>, tap the
-							<strong class="dark:text-white">+</strong> (plus) icon at the top of your accounts list
+							Tap the account selector at the top of the <strong class="dark:text-white"
+								>Home Screen</strong
+							>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Select "Add a New Account"</strong> from the menu options
+							Tap <strong class="dark:text-white">Add</strong>, then choose
+							<strong class="dark:text-white">Create New Account</strong>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Name your new account</strong> - choose a descriptive name
-							that helps you identify this account's purpose
+							Name the account if you like, then tap <strong class="dark:text-white"
+								>Create Account</strong
+							>.
 						</p>
+					</li>
+					<li>
+						<p>
+							Write down all <strong class="dark:text-white">25 words</strong> of the new account's recovery
+							phrase in order.
+						</p>
+					</li>
+					<li>
+						<p>Answer the quiz about the words.</p>
 					</li>
 				</ol>
-
-				<p>
-					Your new account will be created instantly and will appear in your accounts list. Each
-					account has its own unique address for receiving funds.
-				</p>
 
 				<div
 					class="my-6 border-l-4 border-amber-400 bg-amber-50 p-4 dark:border-amber-700 dark:bg-amber-900/20"
@@ -269,10 +234,13 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-amber-700 dark:text-amber-300">
-								<strong class="dark:text-amber-300">Important:</strong> If you're using a Universal Wallet
-								(24-word), all your accounts can be recovered with the same recovery phrase. If you're
-								using 25-word wallets, each account has its own unique recovery phrase that must be backed
-								up separately.
+								<strong class="dark:text-amber-300">Important:</strong> Every new account has its
+								own recovery phrase. Back up this one, too. See
+								<a
+									href="/support/passphrase#which-accounts"
+									class="text-amber-700 underline dark:text-amber-300"
+									>which accounts a phrase restores</a
+								>.
 							</p>
 						</div>
 					</div>
@@ -300,9 +268,8 @@
 								/>
 							</svg>
 							<span class="dark:text-gray-300">
-								<strong class="dark:text-white"
-									>Your wallet is only as secure as your recovery phrase.</strong
-								> Store it safely offline, preferably in multiple secure locations.
+								<strong class="dark:text-white">Keep each account's recovery phrase safe.</strong> Store
+								it offline, preferably in multiple secure locations.
 							</span>
 						</li>
 						<li class="flex items-start">
@@ -321,9 +288,8 @@
 								/>
 							</svg>
 							<span class="dark:text-gray-300">
-								<strong class="dark:text-white">Voi Wallet is non-custodial.</strong> This means you
-								have full control of your accounts, but also that Voi cannot help you recover your accounts
-								if you lose your recovery phrase.
+								<strong class="dark:text-white">Voi Wallet is non-custodial.</strong> If you lose an
+								account's recovery phrase, Voi can't recover that account for you.
 							</span>
 						</li>
 						<li class="flex items-start">
@@ -386,7 +352,7 @@
 						<p class="mt-2 text-gray-600 dark:text-gray-300">
 							Creating a new account generates a fresh account that has never existed before.
 							Recovering an account allows you to access an account you already own using its
-							recovery passphrase.
+							recovery phrase.
 						</p>
 					</div>
 				</div>

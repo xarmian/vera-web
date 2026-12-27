@@ -24,13 +24,7 @@
 			<div
 				class="prose prose-lg prose-headings:dark:text-white mx-auto text-gray-500 dark:text-gray-400"
 			>
-				<p class="text-lg">
-					Last Updated: {new Date().toLocaleDateString('en-US', {
-						year: 'numeric',
-						month: 'long',
-						day: 'numeric'
-					})}
-				</p>
+				<p class="text-lg">Last Updated: September 24, 2025</p>
 
 				<p>
 					Please read these Terms of Service ("Terms") carefully before using the Voi Wallet

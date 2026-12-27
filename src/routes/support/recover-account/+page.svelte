@@ -2,7 +2,7 @@
 	// Any component-specific logic would go here
 	const title = 'Recover Your Account - Voi Wallet Support';
 	const description =
-		'Learn how to recover or import a Voi account with your recovery passphrase in Voi Wallet.';
+		'Learn how to recover or import a Voi account with your recovery phrase in Voi Wallet.';
 </script>
 
 <svelte:head>
@@ -39,7 +39,7 @@
 			</a>
 
 			<h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
-				Recover or Import an Account with Recovery Passphrase
+				Recover or Import an Account with a Recovery Phrase
 			</h1>
 
 			<div
@@ -67,9 +67,8 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Before You Begin:</strong> This guide will help
-								you recover or import an account using its 25-word recovery passphrase. Please have your
-								recovery passphrase ready.
+								<strong class="dark:text-primary-300">Before You Begin:</strong> Have the account's 25-word
+								recovery phrase ready.
 							</p>
 						</div>
 					</div>
@@ -97,9 +96,8 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-red-700 dark:text-red-300">
-								<strong class="dark:text-red-300">Warning:</strong> If you don't have a 25-word recovery
-								passphrase, you will be unable to recover your account. Voi Wallet is a non-custodial
-								wallet and cannot provide assistance if you've lost your passphrase.
+								<strong class="dark:text-red-300">Warning:</strong> You need the account's recovery phrase
+								to import it. Voi Wallet can't replace a lost phrase.
 							</p>
 						</div>
 					</div>
@@ -118,74 +116,73 @@
 						<a
 							href="/support/passphrase"
 							class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
-							>Backing up your recovery passphrase</a
+							>Backing up your recovery phrase</a
 						>
 					</li>
 				</ul>
 
-				<h2>Recover an Account in Voi Mobile</h2>
-
-				<p>If you're using Voi Wallet for the first time, follow these steps:</p>
+				<h2>Importing Your First Account</h2>
 
 				<ol>
 					<li>
-						<p>
-							<strong class="dark:text-white">Open the Voi Wallet app</strong> and click "I already have
-							an account"
-						</p>
+						<p>Open Voi Wallet and tap <strong class="dark:text-white">Import Account</strong>.</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Select "Recover an account"</strong> from the options
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Enter your 25-word recovery passphrase</strong> in the
-							correct order
+							Type the <strong class="dark:text-white">25 words</strong> of your recovery phrase in order.
 						</p>
 						<div
 							class="my-3 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
 						>
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Tip:</strong> Alternative input options are available
-								in the menu (three dots) if needed.
+								<strong class="dark:text-primary-300">Tip:</strong> You can also paste the whole recovery
+								phrase.
 							</p>
 						</div>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Double-check your entries</strong> for any errors and click
-							"Recover"
+							Name the account if you like, then tap <strong class="dark:text-white"
+								>Import Account</strong
+							>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Name your account</strong> - this name is only visible
-							to you and will not appear on the blockchain or to others
+							On the <strong class="dark:text-white">Security Setup</strong> screen, choose a 6-digit
+							PIN or a passphrase to unlock the app. You can also turn on biometrics.
 						</p>
 					</li>
 				</ol>
 
-				<p>
-					Your account is now ready to use in Voi Wallet. You can find it on your Home Screen, where
-					you can fund it or explore the Voi ecosystem.
-				</p>
-
-				<p>If you already have accounts in your Voi Wallet and want to add another one:</p>
+				<h2>Importing Another Account</h2>
 
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">Tap the plus symbol (+)</strong> at the top of your accounts
-							list on the Home Screen
+							Tap the account selector at the top of the <strong class="dark:text-white"
+								>Home Screen</strong
+							>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Select "Recover an account"</strong> and follow the same
-							steps as above
+							Tap <strong class="dark:text-white">Add</strong>, then choose
+							<strong class="dark:text-white">Import Account</strong>.
 						</p>
+					</li>
+					<li>
+						<p>Type the account's 25 words in order or paste the whole recovery phrase.</p>
+					</li>
+					<li>
+						<p>
+							Name the account if you like, then tap <strong class="dark:text-white"
+								>Import Account</strong
+							>.
+						</p>
+					</li>
+					<li>
+						<p>If you haven't set a PIN or passphrase yet, the app asks you to set one first.</p>
 					</li>
 				</ol>
 
@@ -196,11 +193,11 @@
 						class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
 					>
 						<h3 class="text-lg font-medium text-gray-900 dark:text-white">
-							What if I mistyped a word in my recovery passphrase?
+							What if I mistyped a word in my recovery phrase?
 						</h3>
 						<p class="mt-2 text-gray-600 dark:text-gray-300">
 							If you receive an error when trying to recover your account, double-check each word in
-							your passphrase. Make sure the words match exactly those from the official word list,
+							your phrase. Make sure the words match exactly those from the official word list,
 							including spelling.
 						</p>
 					</div>
@@ -209,12 +206,16 @@
 						class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
 					>
 						<h3 class="text-lg font-medium text-gray-900 dark:text-white">
-							Can I recover multiple accounts with one passphrase?
+							Can I recover multiple accounts with one recovery phrase?
 						</h3>
 						<p class="mt-2 text-gray-600 dark:text-gray-300">
-							Yes, if you created multiple accounts within your original wallet, they can all be
-							recovered using the same passphrase. However, you'll need to import each account
-							individually.
+							No. Each account you create has its own recovery phrase. Import each account with its
+							own phrase. See the
+							<a
+								href="/support/passphrase#which-accounts"
+								class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+								>exception for post-quantum accounts</a
+							>.
 						</p>
 					</div>
 
@@ -222,13 +223,11 @@
 						class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800"
 					>
 						<h3 class="text-lg font-medium text-gray-900 dark:text-white">
-							Is it safe to enter my recovery passphrase in the app?
+							Is it safe to enter my recovery phrase in the app?
 						</h3>
 						<p class="mt-2 text-gray-600 dark:text-gray-300">
-							Yes, Voi Wallet is designed with security in mind. Your passphrase is never sent to
-							any server and is only used locally to generate your private keys. However, always
-							ensure you're in a private location without anyone watching when entering your
-							passphrase.
+							Yes. Your phrase is never sent to any server and is only used on your device to
+							restore your account's keys. Enter it where no one else can see your screen.
 						</p>
 					</div>
 				</div>

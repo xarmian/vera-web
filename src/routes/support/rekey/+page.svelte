@@ -210,7 +210,10 @@
 						</p>
 						<p>
 							You can import it from your Ledger using the "I already have an account" > "Pair
-							Ledger device" option
+							Ledger device" option. See how to
+							<a href="/support/ledger" class="text-primary-600 hover:text-primary-700"
+								>set up your Ledger device</a
+							>.
 						</p>
 					</li>
 					<li>
@@ -230,7 +233,7 @@
 							class="my-3 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
 						>
 							<p class="text-sm text-primary-700">
-								<strong>Tip:</strong> Ensure your Ledger is turned on, the Voi Network app is open, and
+								<strong>Tip:</strong> Ensure your Ledger is turned on, the Algorand app is open, and
 								Bluetooth is enabled (for Nano X, Stax, or Flex).
 							</p>
 						</div>

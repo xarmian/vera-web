@@ -1,7 +1,7 @@
 <script>
 	// Any component-specific logic would go here
-	const title = 'Passphrase Information - Voi Wallet Support';
-	const description = 'Learn how to secure and manage your recovery passphrase in Voi Wallet.';
+	const title = 'Recovery Phrase Information - Voi Wallet Support';
+	const description = 'Learn how to secure and manage your recovery phrase in Voi Wallet.';
 </script>
 
 <svelte:head>
@@ -38,7 +38,7 @@
 			</a>
 
 			<h1 class="text-3xl font-extrabold text-gray-900 dark:text-white sm:text-4xl">
-				Understanding Your Recovery Passphrase
+				Understanding Your Recovery Phrase
 			</h1>
 
 			<div
@@ -66,31 +66,45 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Important:</strong> Your recovery passphrase is
-								the only way to restore access to your wallet if you lose your device or need to reinstall
-								the app. Keep it safe and secure.
+								<strong class="dark:text-primary-300">Important:</strong> If you lose your device or
+								reinstall the app, you'll need your recovery phrase to restore your account. Keep it
+								safe.
 							</p>
 						</div>
 					</div>
 				</div>
 
-				<h2>What is a Recovery Passphrase?</h2>
+				<h2>What is a Recovery Phrase?</h2>
 				<p>
-					A recovery passphrase (sometimes called a seed phrase or mnemonic) is a series of 25 words
-					that serves as a backup to your Voi Wallet. These words, generated when you first create
-					your wallet, are derived from your private key and follow a specific standard.
+					A recovery phrase is a 25-word backup of one account. It's also called a seed phrase or
+					mnemonic.
 				</p>
 
-				<h2>Why is Your Passphrase Important?</h2>
+				<h2 id="which-accounts">Which Accounts Does a Phrase Restore?</h2>
 				<p>
-					Your recovery passphrase is the <strong class="dark:text-white">only way</strong> to restore
-					access to your funds if:
+					Each account you create in Voi Wallet gets its own recovery phrase. It doesn't restore
+					your other accounts, so back up each one separately.
+				</p>
+				<p>
+					There is one exception: the same phrase can also control a post-quantum account, such as
+					when you upgrade an existing account. On import, Voi Wallet checks for both accounts and
+					adds the ones in use or asks which to add.
+				</p>
+				<p>
+					Ledger accounts have no phrase in Voi Wallet (use your Ledger device's own phrase to
+					restore them), and watch accounts have no phrase.
+				</p>
+
+				<h2>Why is Your Recovery Phrase Important?</h2>
+				<p>
+					Your recovery phrase is the <strong class="dark:text-white">only way</strong> to restore access
+					to your account if:
 				</p>
 				<ul>
 					<li>You lose your mobile device</li>
 					<li>Your device gets damaged</li>
 					<li>You need to reinstall the Voi Wallet app</li>
-					<li>You want to access your wallet on another device</li>
+					<li>You want to access your account on another device</li>
 				</ul>
 
 				<div
@@ -115,16 +129,15 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-red-700 dark:text-red-300">
-								<strong class="dark:text-red-300">Warning:</strong> If you lose your recovery passphrase
-								and your device, you will permanently lose access to your wallet and all funds within
-								it. There is no way to recover your passphrase if lost.
+								<strong class="dark:text-red-300">Warning:</strong> If you lose both your recovery phrase
+								and your device, you'll permanently lose access to that account and its funds.
 							</p>
 						</div>
 					</div>
 				</div>
 
-				<h2>How to Secure Your Passphrase</h2>
-				<p>Follow these best practices to keep your recovery passphrase secure:</p>
+				<h2>How to Secure Your Recovery Phrase</h2>
+				<p>Follow these best practices to keep your recovery phrase secure:</p>
 
 				<div class="my-8 grid grid-cols-1 gap-6 md:grid-cols-2">
 					<div
@@ -150,7 +163,7 @@
 						<ul class="space-y-2 text-gray-600 dark:text-gray-300">
 							<li class="flex items-start">
 								<span class="mr-2 text-green-500 dark:text-green-400">✓</span>
-								Write down your passphrase on paper and store it in a secure location
+								Write down your phrase on paper and store it in a secure location
 							</li>
 							<li class="flex items-start">
 								<span class="mr-2 text-green-500 dark:text-green-400">✓</span>
@@ -190,38 +203,34 @@
 						<ul class="space-y-2 text-gray-600 dark:text-gray-300">
 							<li class="flex items-start">
 								<span class="mr-2 text-red-500 dark:text-red-400">✗</span>
-								Take a screenshot or photo of your passphrase
+								Take a screenshot or photo of your phrase
 							</li>
 							<li class="flex items-start">
 								<span class="mr-2 text-red-500 dark:text-red-400">✗</span>
-								Store your passphrase in a digital document or cloud storage
+								Store your phrase in a digital document or cloud storage
 							</li>
 							<li class="flex items-start">
 								<span class="mr-2 text-red-500 dark:text-red-400">✗</span>
-								Share your passphrase with anyone, including Voi support
+								Share your phrase with anyone, including Voi support
 							</li>
 							<li class="flex items-start">
 								<span class="mr-2 text-red-500 dark:text-red-400">✗</span>
-								Enter your passphrase on any website or untrusted application
+								Enter your phrase on any website or untrusted application
 							</li>
 						</ul>
 					</div>
 				</div>
 
-				<h2>Viewing Your Passphrase in Voi Wallet</h2>
-				<p>If you need to view your recovery passphrase within the Voi Wallet app:</p>
+				<h2>Viewing Your Recovery Phrase in Voi Wallet</h2>
 				<ol>
-					<li>Open the Voi Wallet app</li>
+					<li>Switch to the account whose recovery phrase you want to see.</li>
+					<li>Open <strong class="dark:text-white">Settings</strong>.</li>
 					<li>
-						Tap on the <strong class="dark:text-white">Settings</strong> icon in the bottom navigation
+						Under <strong class="dark:text-white">Security</strong>, tap
+						<strong class="dark:text-white">Show Recovery Phrase</strong>
+						(called <strong class="dark:text-white">Recovery Phrase</strong> in newer versions).
 					</li>
-					<li>Select <strong class="dark:text-white">Security</strong> from the settings menu</li>
-					<li>Tap on <strong class="dark:text-white">View Recovery Passphrase</strong></li>
-					<li>
-						Verify your identity using your device's authentication method (PIN, fingerprint, or
-						face recognition)
-					</li>
-					<li>Your recovery passphrase will be displayed</li>
+					<li>Unlock the app with your PIN, passphrase, or biometrics.</li>
 				</ol>
 
 				<div
@@ -246,8 +255,8 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Tip:</strong> Only view your recovery passphrase
-								in a private location where no one can see your screen, and ensure no cameras or recording
+								<strong class="dark:text-primary-300">Tip:</strong> Only view your recovery phrase in
+								a private location where no one can see your screen, and ensure no cameras or recording
 								devices are present.
 							</p>
 						</div>
@@ -256,8 +265,8 @@
 
 				<h2>Further Questions</h2>
 				<p>
-					If you have additional questions about your recovery passphrase or need further
-					assistance, please visit our <a
+					If you have additional questions about your recovery phrase or need further assistance,
+					please visit our <a
 						href="/support"
 						class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
 						>Support Center</a
