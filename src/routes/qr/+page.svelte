@@ -2,15 +2,8 @@
 	import { onMount, tick } from 'svelte';
 	import Coast from '$lib/components/Coast.svelte';
 	import Result from '$lib/components/qr/Result.svelte';
-	import {
-		buildUri,
-		defaults,
-		fromFragment,
-		keyFields,
-		keyLabels,
-		networks,
-		type Form
-	} from '$lib/qr/uri';
+	import { buildUri, defaults, fromFragment, keyLabels, networks, type Form } from '$lib/qr/uri';
+	import { switchDraft, type Drafts } from '$lib/qr/drafts';
 	import { parsePartkey } from '$lib/qr/partkey';
 
 	const title = 'QR code generator | Voi Wallet';
@@ -18,6 +11,7 @@
 		'Create QR codes for payments, key registration, and addresses on Voi and Algorand in your browser.';
 	const keys = ['votekey', 'selkey', 'sprfkey'] as const;
 	const types = { payment: 'Payment', keyreg: 'Key registration', address: 'Address' };
+	const modes = ['online', 'offline'] as const;
 	const labels = {
 		address: 'Address',
 		amount: 'Amount',
@@ -30,6 +24,8 @@
 	type Field = keyof typeof labels;
 
 	let form = $state<Form>({ ...defaults });
+	let drafts: Drafts = {};
+	let invalidLink = $state(false);
 	let touched = $state<Partial<Record<Field, boolean>>>({});
 	let attempted = $state(false);
 	let pasteStatus = $state('');
@@ -39,10 +35,44 @@
 	const native = $derived(form.network === 'voi' ? 'VOI' : 'ALGO');
 	const registration = $derived(form.type === 'keyreg');
 
-	onMount(() => {
+	onMount(restoreLink);
+
+	function resetEditor() {
+		attempted = false;
+		pasteStatus = '';
+		details = '';
+		invalidLink = false;
+	}
+
+	function restoreLink() {
+		if (!location.hash.includes('=')) return;
 		const restored = fromFragment(location.hash);
-		if (restored) form = restored;
-	});
+		form = restored ?? { ...defaults };
+		drafts = {};
+		touched = {};
+		resetEditor();
+		invalidLink = !restored;
+	}
+
+	function markFilled() {
+		touched = {};
+		for (const field of Object.keys(labels) as Field[]) {
+			if (form[field]) touched[field] = true;
+		}
+	}
+
+	function selectDraft(type: Form['type'], mode = form.mode) {
+		({ drafts, form } = switchDraft(drafts, form, type, mode));
+		resetEditor();
+		markFilled();
+	}
+
+	function clearAsset() {
+		form.asset = '';
+		form.decimals = '';
+		delete touched.asset;
+		delete touched.decimals;
+	}
 
 	function error(field: Field) {
 		return (attempted || touched[field]) && result.errors[field];
@@ -55,26 +85,29 @@
 	}
 
 	function paste(text: string) {
+		details = text;
 		pasteStatus = '';
-		if (!text.trim()) return;
-		const { fields, count, missing } = parsePartkey(text);
-		form.address = '';
-		for (const key of keyFields) form[key] = '';
-		Object.assign(form, fields);
-		touched = {};
-		for (const key of ['address', ...keyFields] as const) {
-			if (form[key]) touched[key] = true;
-		}
+		if (!text) return;
+		const { fields, count, missing, unsupported = [] } = parsePartkey(text);
 		if (!count) {
-			pasteStatus = 'Paste participation key details or a key registration link.';
+			pasteStatus = 'No participation key found. Your existing details are unchanged.';
 			return;
 		}
+		if (unsupported.length) {
+			pasteStatus = `This link has details the generator can't keep: ${unsupported.join(', ')}. Your existing details are unchanged.`;
+			return;
+		}
+		if (fields.mode === 'offline') selectDraft('keyreg', 'offline');
+		form = { ...defaults, type: 'keyreg', network: form.network, ...fields };
+		markFilled();
 		if (count > 1) pasteStatus = `Found ${count} keys. Used the one with the highest last round. `;
 		if (missing.length)
 			pasteStatus += 'Missing ' + missing.map((key) => labels[key].toLowerCase()).join(', ') + '.';
 		else if (count === 1) pasteStatus = 'Key registration details filled in.';
 	}
 </script>
+
+<svelte:window onhashchange={restoreLink} />
 
 <svelte:head>
 	<title>{title}</title>
@@ -128,8 +161,12 @@
 				class="panel"
 				autocomplete="off"
 				spellcheck="false"
+				oninput={() => (invalidLink = false)}
 				onsubmit={(event) => event.preventDefault()}
 			>
+				{#if invalidLink}
+					<p class="error" role="alert">This QR link is incomplete or invalid.</p>
+				{/if}
 				<fieldset>
 					<legend>Code type</legend>
 					<div class="choices">
@@ -140,8 +177,8 @@
 									class="sr-only"
 									name="type"
 									{value}
-									bind:group={form.type}
-									onchange={() => (attempted = false)}
+									checked={form.type === value}
+									onchange={() => selectDraft(value as Form['type'])}
 								/>
 								<span>
 									<svg
@@ -185,6 +222,7 @@
 									name="network"
 									{value}
 									bind:group={form.network}
+									onchange={clearAsset}
 								/>{label}</label
 							>
 						{/each}
@@ -195,19 +233,15 @@
 					<fieldset>
 						<legend>Registration</legend>
 						<div class="choices">
-							{#each ['online', 'offline'] as value (value)}
+							{#each modes as value (value)}
 								<label>
 									<input
 										class="sr-only"
 										type="radio"
 										name="mode"
 										{value}
-										bind:group={form.mode}
-										onchange={() => {
-											pasteStatus = '';
-											details = '';
-											attempted = false;
-										}}
+										checked={form.mode === value}
+										onchange={() => selectDraft('keyreg', value)}
 									/>
 									<span>Go {value}</span>
 								</label>
@@ -221,7 +255,7 @@
 								id="paste"
 								rows="3"
 								placeholder="Paste participation key details or a key registration link"
-								bind:value={details}
+								value={details}
 								oninput={(event) => paste(event.currentTarget.value)}
 							></textarea>
 						</div>

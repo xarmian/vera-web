@@ -33,9 +33,9 @@
 		if (form.type === 'address') return `Shares the address ${address} on ${network}.`;
 		if (form.type === 'keyreg') return `Takes ${address} ${form.mode} on ${network}.`;
 		const token = form.token === 'other' ? 'asset ' + form.asset : voi ? 'VOI' : 'ALGO';
-		return form.amount
-			? `Pays ${form.amount} ${token} to ${address} on ${network}.`
-			: `Requests a payment in ${token} to ${address} on ${network}.`;
+		if (!form.amount) return `Requests a payment in ${token} to ${address} on ${network}.`;
+		const unit = form.token === 'other' ? 'of ' + token : token;
+		return `Requests ${form.amount} ${unit} for ${address} on ${network}.`;
 	}
 
 	function guidance() {
@@ -139,6 +139,9 @@
 			<path fill="#101d41" d={path} />
 		</svg>
 		<p class="summary">{summary()}</p>
+		{#if voi && form.type === 'payment' && form.token === 'other' && form.amount}
+			<p class="scan">For an ARC-200 token, the payer enters the amount.</p>
+		{/if}
 		<div class="uri">{uri}</div>
 	{:else}
 		<div class="tile placeholder">

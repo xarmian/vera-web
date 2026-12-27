@@ -5,14 +5,19 @@ type Details = Partial<Pick<Form, Detail | 'network' | 'mode'>>;
 const labels = { address: 'Parent address', ...keyLabels };
 const details: Detail[] = ['address', ...keyFields];
 
-function parseLink(text: string): Details | null {
+function parseLink(text: string) {
 	const network = (['testnet', 'algorand', 'voi'] as const).find((name) =>
 		text.startsWith(prefixes[name])
 	);
 	if (!network) return null;
-	const [address, query] = text.slice(prefixes[network].length).split('?');
-	const params = new URLSearchParams(query?.replaceAll('+', '%2B'));
-	if (params.get('type') !== 'keyreg') return null;
+	const separator = text.indexOf('?');
+	if (separator < 0) return null;
+	const address = text.slice(prefixes[network].length, separator);
+	const params = new URLSearchParams(text.slice(separator + 1).replaceAll('+', '%2B'));
+	if (!params.getAll('type').includes('keyreg')) return null;
+	const unsupported = [...new Set(params.keys())].filter(
+		(name) => (name !== 'type' && !Object.hasOwn(keyLabels, name)) || params.getAll(name).length > 1
+	);
 	const fields: Details = { address, network, mode: 'offline' };
 	for (const field of keyFields) {
 		if (params.has(field)) {
@@ -20,7 +25,7 @@ function parseLink(text: string): Details | null {
 			fields[field] = params.get(field) ?? '';
 		}
 	}
-	return fields;
+	return { fields, unsupported };
 }
 
 function parseBlocks(text: string) {
@@ -38,7 +43,7 @@ function parseBlocks(text: string) {
 		if (field) block[field] = line.slice(colon + 1).trim();
 	}
 	if (Object.keys(block).length) blocks.push(block);
-	return blocks;
+	return blocks.filter((block) => keyFields.some((field) => block[field]));
 }
 
 function lastRound(block: Details) {
@@ -48,7 +53,7 @@ function lastRound(block: Details) {
 export function parsePartkey(input: string) {
 	const text = input.trim();
 	const link = parseLink(text);
-	const blocks = link ? [link] : parseBlocks(text);
+	const blocks = link ? [link.fields] : parseBlocks(text);
 	const fields: Details = {
 		mode: 'online',
 		...blocks.reduce(
@@ -57,5 +62,10 @@ export function parsePartkey(input: string) {
 		)
 	};
 	const required: Detail[] = fields.mode === 'offline' ? ['address'] : details;
-	return { fields, missing: required.filter((name) => !fields[name]), count: blocks.length };
+	return {
+		fields,
+		missing: required.filter((name) => !fields[name]),
+		count: blocks.length,
+		...(link && { unsupported: link.unsupported })
+	};
 }
