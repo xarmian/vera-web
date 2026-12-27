@@ -228,9 +228,8 @@
 				<ol>
 					<li>
 						<p>
-							On your signer, go to <strong class="dark:text-white"
-								>Settings → Air-gapped Signing</strong
-							>
+							<strong class="dark:text-white">On your signer device:</strong> Go to
+							<strong class="dark:text-white">Settings → Air-gapped Signing</strong>
 							and tap "Export Accounts". Choose the accounts you want to pair. Tap
 							<strong class="dark:text-white">"Generate Pairing QR"</strong> and unlock your wallet to
 							see the QR code.

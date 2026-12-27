@@ -196,10 +196,8 @@
 					<li>
 						<p>
 							<strong class="dark:text-white">Enter the address</strong> you want to watch or tap "Paste".
+							An address has 58 characters.
 						</p>
-						<div class="my-3 rounded bg-gray-100 p-4 dark:bg-gray-800">
-							<code class="text-sm dark:text-gray-300">An address has 58 characters.</code>
-						</div>
 					</li>
 					<li>
 						<p>

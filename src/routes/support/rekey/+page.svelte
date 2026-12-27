@@ -256,7 +256,7 @@
 						>
 							<p class="text-sm text-primary-700">
 								<strong>Tip:</strong> Keep your Ledger on and unlocked with the Algorand app open, even
-								on Voi.
+								on Voi. Turn on Bluetooth for a Nano X, Stax, or Flex.
 							</p>
 						</div>
 					</li>
@@ -333,6 +333,11 @@
 				<p>
 					The account that signs now approves the change. If it's a Ledger account, approve the
 					change on your Ledger.
+				</p>
+
+				<p>
+					Undoing a rekey gives control back to the account's original recovery phrase. If you
+					rekeyed because someone may have seen that phrase, don't undo it.
 				</p>
 
 				<h2>Common Questions</h2>

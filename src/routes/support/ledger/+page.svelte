@@ -180,12 +180,16 @@
 						</p>
 					</li>
 					<li>
-						<p>Tap <strong class="dark:text-white">"Import Account"</strong>.</p>
+						<p>
+							Tap <strong class="dark:text-white">"Import Account"</strong>. With more than one
+							account selected, the button shows how many, like "Import 2 Accounts".
+						</p>
 					</li>
 					<li>
 						<p>
 							Tap <strong class="dark:text-white">"Search for Rekeyed Accounts"</strong> to find accounts
-							already rekeyed to this Ledger. To skip the search, tap "Skip".
+							already rekeyed to this Ledger, and choose any you want to add. If there are none, tap
+							"Continue - No Rekeyed Accounts Found".
 						</p>
 					</li>
 				</ol>
