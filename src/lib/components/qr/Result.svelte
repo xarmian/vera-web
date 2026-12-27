@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { encode } from 'uqr';
+	import { qrCode } from '$lib/qr/code';
 	import { networks, toFragment, type Form } from '$lib/qr/uri';
 
 	let {
@@ -15,12 +15,7 @@
 	} = $props();
 
 	const voi = $derived(form.network === 'voi');
-	const qr = $derived(uri ? encode(uri, { ecc: 'M', border: 4 }) : null);
-	const path = $derived(
-		qr?.data
-			.map((row, y) => row.map((dark, x) => (dark ? `M${x} ${y}h1v1h-1z` : '')).join(''))
-			.join('')
-	);
+	const qr = $derived(uri ? qrCode(uri) : null);
 	let tile = $state<SVGSVGElement>();
 	let copied = $state('');
 	let copiedUri = $state('');
@@ -136,7 +131,7 @@
 			aria-label="QR code for Voi Wallet"
 		>
 			<rect width="100%" height="100%" fill="white" />
-			<path fill="#101d41" d={path} />
+			<path fill="#101d41" d={qr.path} />
 		</svg>
 		<p class="summary">{summary()}</p>
 		{#if voi && form.type === 'payment' && form.token === 'other' && form.amount}
