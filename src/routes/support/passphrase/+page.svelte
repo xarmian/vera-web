@@ -82,13 +82,13 @@
 
 				<h2 id="which-accounts">Which Accounts Does a Phrase Restore?</h2>
 				<p>
-					One phrase restores one account. Each account you create in Voi Wallet gets its own
-					recovery phrase, so back up each account separately.
+					Each account you create in Voi Wallet gets its own recovery phrase. It doesn't restore
+					your other accounts, so back up each one separately.
 				</p>
 				<p>
-					The same phrase can also control a post-quantum account, such as when you upgrade an
-					existing account. On import, Voi Wallet checks for both accounts and adds the ones in use
-					or asks which to add.
+					There is one exception: the same phrase can also control a post-quantum account, such as
+					when you upgrade an existing account. On import, Voi Wallet checks for both accounts and
+					adds the ones in use or asks which to add.
 				</p>
 				<p>
 					Ledger accounts have no phrase in Voi Wallet (use your Ledger device's own phrase to
