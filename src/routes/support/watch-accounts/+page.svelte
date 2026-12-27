@@ -184,49 +184,33 @@
 
 				<h2>How to Add a Watch Account</h2>
 
-				<p>Follow these steps to add a watch account to your Voi Wallet:</p>
-
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">Open Voi Wallet</strong> and make sure you're logged in
+							Tap the <strong class="dark:text-white">account selector</strong> at the top of the
+							Home Screen. Tap "Add", then
+							<strong class="dark:text-white">"Add Watch Account"</strong>. In a new wallet, tap
+							"Add Watch Account" on the welcome screen.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Navigate to the main accounts screen</strong> by clicking
-							on the accounts icon in the navigation menu
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Click on the "Add Account" button</strong> (usually a "+"
-							icon near your existing accounts)
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Select "Watch Account"</strong> from the account options
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Enter the Voi address</strong> you want to monitor
+							<strong class="dark:text-white">Enter the address</strong> you want to watch or tap "Paste".
 						</p>
 						<div class="my-3 rounded bg-gray-100 p-4 dark:bg-gray-800">
-							<code class="text-sm dark:text-gray-300"
-								>Example: VOI1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ</code
-							>
+							<code class="text-sm dark:text-gray-300">An address has 58 characters.</code>
 						</div>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Choose a name for the watch account</strong> (optional
-							but recommended)
+							If you'd like, fill in <strong class="dark:text-white"
+								>"Account Label (Optional)"</strong
+							>
+							and <strong class="dark:text-white">"Notes (Optional)"</strong>.
 						</p>
 					</li>
 					<li>
-						<p><strong class="dark:text-white">Click "Add Watch Account"</strong> to finish</p>
+						<p>Tap <strong class="dark:text-white">"Add Watch Account"</strong> to finish.</p>
 					</li>
 				</ol>
 
@@ -418,7 +402,7 @@
 							<p class="text-sm text-red-700 dark:text-red-300">
 								<strong class="dark:text-red-300">Important:</strong> Adding an account as a watch account
 								does not give you any control over the funds in that account. To control an account,
-								you need to have the private key, mnemonic phrase, or hardware device that owns it.
+								you need to have the private key, recovery phrase, or hardware device that owns it.
 							</p>
 						</div>
 					</div>
@@ -431,23 +415,18 @@
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">Open the watch account</strong> you want to rename
+							Tap the <strong class="dark:text-white">account selector</strong> at the top of the Home
+							Screen. Switch to the watch account you want to rename.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Click on the settings icon</strong> (usually a gear or
-							three dots)
+							Open <strong class="dark:text-white">Settings</strong>. Under Account, tap
+							<strong class="dark:text-white">"Rename Account"</strong>.
 						</p>
 					</li>
 					<li>
-						<p><strong class="dark:text-white">Select "Rename Account"</strong> from the options</p>
-					</li>
-					<li>
-						<p><strong class="dark:text-white">Enter the new name</strong> for the account</p>
-					</li>
-					<li>
-						<p><strong class="dark:text-white">Save the changes</strong></p>
+						<p>Type the new name and tap <strong class="dark:text-white">"Save"</strong>.</p>
 					</li>
 				</ol>
 
@@ -456,22 +435,25 @@
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">Open the watch account</strong> you want to remove
+							Tap the <strong class="dark:text-white">account selector</strong> at the top of the Home
+							Screen.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Click on the settings icon</strong> (usually a gear or
-							three dots)
+							Tap the <strong class="dark:text-white">trash icon</strong> next to the watch account you
+							want to remove.
 						</p>
 					</li>
 					<li>
-						<p><strong class="dark:text-white">Select "Remove Account"</strong> from the options</p>
-					</li>
-					<li>
-						<p><strong class="dark:text-white">Confirm the removal</strong> when prompted</p>
+						<p>Tap <strong class="dark:text-white">"Delete"</strong>.</p>
 					</li>
 				</ol>
+
+				<p>
+					To control the account later, delete the watch account first. Then import the account with
+					its recovery phrase or connect its Ledger.
+				</p>
 
 				<div
 					class="my-6 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
@@ -549,7 +531,7 @@
 					>
 					or join our
 					<a
-						href="https://discord.gg/voiapp"
+						href="https://discord.gg/vnFbrJrHeW"
 						class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
 						>Discord community</a
 					>.

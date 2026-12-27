@@ -273,7 +273,7 @@
 					>
 					or join our
 					<a
-						href="https://discord.gg/voiapp"
+						href="https://discord.gg/vnFbrJrHeW"
 						class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
 						>Discord community</a
 					>.
