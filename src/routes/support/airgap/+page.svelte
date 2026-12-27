@@ -188,19 +188,18 @@
 					<li>
 						<p>
 							<strong class="dark:text-white">Open Voi Wallet</strong> and go to
-							<strong class="dark:text-white">Settings → Air-Gapped Signing</strong>
+							<strong class="dark:text-white">Settings → Air-gapped Signing</strong>
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Tap "Enable Signer Mode"</strong> to configure this device
-							as your offline signer
+							Under Current Mode, tap <strong class="dark:text-white">"Signer Mode"</strong>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Give your signer a name</strong> (e.g., "My Offline Signer")
-							so you can identify it later
+							Enter a device name and tap <strong class="dark:text-white">"Set Up"</strong>. The app
+							restarts in Signer Mode.
 						</p>
 					</li>
 					<li>
@@ -213,7 +212,7 @@
 							<p class="text-sm text-primary-700 dark:text-primary-300">
 								<strong class="dark:text-primary-300">Note:</strong> These are the accounts whose keys
 								will be protected by the air gap. You can create new accounts or import existing ones
-								using your recovery passphrase.
+								using your recovery phrase.
 							</p>
 						</div>
 					</li>
@@ -230,14 +229,16 @@
 					<li>
 						<p>
 							<strong class="dark:text-white">On your signer device:</strong> Go to
-							<strong class="dark:text-white">Settings → Air-Gapped Signing</strong> and tap "Export
-							Accounts" to display a QR code
+							<strong class="dark:text-white">Settings → Air-gapped Signing</strong>
+							and tap "Export Accounts". Choose the accounts you want to pair. Tap
+							<strong class="dark:text-white">"Generate Pairing QR"</strong> and unlock your wallet to
+							see the QR code.
 						</p>
 					</li>
 					<li>
 						<p>
 							<strong class="dark:text-white">On your online device:</strong> Go to
-							<strong class="dark:text-white">Settings → Air-Gapped Signing</strong> and tap "Import
+							<strong class="dark:text-white">Settings → Air-gapped Signing</strong> and tap "Import
 							from Signer"
 						</p>
 					</li>
@@ -256,9 +257,8 @@
 				</ol>
 
 				<p>
-					Your accounts will now appear in your online wallet as "Air-Gap Signer" accounts. You can
-					view balances and receive funds, but any outgoing transaction will require signing on your
-					offline device.
+					Your online wallet marks these accounts as "Airgap". You can view balances and receive
+					funds, but any outgoing transaction will require signing on your offline device.
 				</p>
 
 				<h2>Signing Transactions</h2>
@@ -429,7 +429,7 @@
 								>
 									<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
 								</svg>
-								<span>Back up your recovery passphrase</span>
+								<span>Back up your recovery phrase</span>
 							</li>
 						</ul>
 					</div>
@@ -501,7 +501,7 @@
 								>
 									<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
 								</svg>
-								<span>Share your passphrase with anyone</span>
+								<span>Share your phrase with anyone</span>
 							</li>
 						</ul>
 					</div>
@@ -543,9 +543,9 @@
 							What if my signer device breaks or is lost?
 						</h3>
 						<p class="mt-2 text-gray-600 dark:text-gray-300">
-							As long as you have your recovery passphrase backed up, you can set up a new signer on
-							a different device. Import your accounts using the passphrase and re-pair with your
-							online wallet. This is why keeping your passphrase backup secure is critical.
+							As long as you have your recovery phrase backed up, you can set up a new signer on a
+							different device. Import your accounts using the phrase and re-pair with your online
+							wallet. This is why keeping your phrase backup secure is critical.
 						</p>
 					</div>
 

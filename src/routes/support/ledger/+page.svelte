@@ -129,26 +129,19 @@
 
 				<h2>How to Pair Your Ledger Device</h2>
 
-				<p>Follow these steps to pair your Ledger device with Voi Wallet:</p>
-
 				<ol>
 					<li>
 						<p>
-							<strong class="dark:text-white">Open Voi Wallet</strong> and tap the
-							<strong class="dark:text-white">+</strong> (plus) icon at the top of your accounts list
-							on the Home Screen
+							Tap the <strong class="dark:text-white">account selector</strong> at the top of the
+							Home Screen. Tap "Add", then
+							<strong class="dark:text-white">"Connect Ledger"</strong>. In a new wallet, tap
+							"Connect Ledger" on the welcome screen. This opens "Import from Ledger".
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Select "Import an account"</strong> and then
-							<strong class="dark:text-white">"Pair Ledger Device"</strong>
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Prepare your Ledger device</strong> by turning it on and
-							opening the Algorand app
+							<strong class="dark:text-white">Turn on and unlock your Ledger.</strong> Open the Algorand
+							app, even if you're using Voi.
 						</p>
 						<div
 							class="my-3 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
@@ -161,41 +154,42 @@
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Tap "How does it work"</strong> to view detailed instructions
-							about the pairing process
-						</p>
-						<p>Once you've read the instructions, return to the previous screen</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Tap "Search for Ledger"</strong> to begin the device discovery
-							process
+							Tap <strong class="dark:text-white">"Ledger Device"</strong> at the top of the screen.
+							Choose your device from the list and tap
+							<strong class="dark:text-white">"Connect"</strong>.
 						</p>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Select your Ledger device</strong> from the list of
-							discovered devices and tap <strong class="dark:text-white">"Connect"</strong>
-						</p>
-					</li>
-					<li>
-						<p>
-							<strong class="dark:text-white">Select the account(s)</strong> you want to add to Voi Wallet
+							Tap <strong class="dark:text-white">"Scan Accounts"</strong> to see the first five accounts
+							on your Ledger. Use "Account Count" to change how many accounts you see.
 						</p>
 						<div
 							class="my-3 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
 						>
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Note:</strong> If this is a new Ledger device,
-								you'll likely only have one account to choose from. If you've created multiple accounts
-								on your Ledger, you may see several accounts available.
+								<strong class="dark:text-primary-300">Note:</strong> Every Ledger lists several accounts,
+								even if it's brand new.
 							</p>
 						</div>
 					</li>
 					<li>
 						<p>
-							<strong class="dark:text-white">Name your Ledger-backed account</strong> for easy identification
-							in your wallet
+							<strong class="dark:text-white">Tap the accounts you want to add.</strong> If you'd like
+							to give an account a name, enter it in "Account Name (optional)".
+						</p>
+					</li>
+					<li>
+						<p>
+							Tap <strong class="dark:text-white">"Import Account"</strong>. With more than one
+							account selected, the button shows how many, like "Import 2 Accounts".
+						</p>
+					</li>
+					<li>
+						<p>
+							Tap <strong class="dark:text-white">"Search for Rekeyed Accounts"</strong> to find accounts
+							already rekeyed to this Ledger, and choose any you want to add. If there are none, tap
+							"Continue - No Rekeyed Accounts Found".
 						</p>
 					</li>
 				</ol>
@@ -229,9 +223,9 @@
 						<div class="ml-3">
 							<p class="text-sm text-red-700 dark:text-red-300">
 								<strong class="dark:text-red-300">Important Warning:</strong> Treat your Ledger device's
-								recovery phrase with the same care as your Voi Wallet recovery passphrase. If you lose
-								your Ledger device, the only way to recover your accounts will be using the recovery
-								phrase you received during setup. Keep it secure and never share it with anyone.
+								recovery phrase with the same care as your Voi Wallet recovery phrase. If you lose your
+								Ledger device, the only way to recover your accounts will be using the recovery phrase
+								you received during setup. Keep it secure and never share it with anyone.
 							</p>
 						</div>
 					</div>
@@ -320,7 +314,7 @@
 					>
 					or join our
 					<a
-						href="https://discord.gg/voiapp"
+						href="https://discord.gg/vnFbrJrHeW"
 						class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
 						>Discord community</a
 					>. For Ledger-specific issues, consider consulting the

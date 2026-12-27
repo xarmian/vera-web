@@ -129,36 +129,57 @@
 
 				<h2>How to Rekey to a Standard Account</h2>
 
-				<p>Follow these steps to rekey your account to another standard account:</p>
+				<p>
+					A rekey applies only to your current network, Voi or Algorand. The same address on the
+					other network keeps its own key until you rekey it there too. Check or change your network
+					in <strong>Settings → Current Network</strong>.
+				</p>
+
+				<p>You can't rekey a post-quantum account yet.</p>
 
 				<ol>
 					<li>
-						<p><strong>Ensure you have the account you want to rekey to in your wallet</strong></p>
-						<p>You can:</p>
+						<p><strong>Make sure the new signing account is in your wallet.</strong></p>
 						<ul>
-							<li>Choose another account already in your wallet</li>
-							<li>Import an existing account with its recovery passphrase</li>
-							<li>Create a brand new secure account</li>
+							<li>Choose another account already in your wallet.</li>
+							<li>Import an existing account with its recovery phrase.</li>
+							<li>Create a new account.</li>
 						</ul>
 					</li>
 					<li>
 						<p>
-							<strong>Find the account you want to rekey</strong> in your accounts list and tap on it
+							Tap the <strong>account selector</strong> at the top of the Home Screen. Switch to the
+							account you want to rekey.
 						</p>
-					</li>
-					<li>
-						<p><strong>Tap the three-dot icon "More"</strong> in the account details screen</p>
-					</li>
-					<li>
-						<p><strong>Select "Rekey to a Standard Account"</strong> from the menu options</p>
 					</li>
 					<li>
 						<p>
-							<strong>Select the account to rekey to</strong> (the one you identified in Step 1)
+							Open <strong>Settings</strong>. Under Account, tap <strong>"Rekey Account"</strong>.
 						</p>
 					</li>
 					<li>
-						<p><strong>Review the summary</strong> and tap "Finalize Rekeying"</p>
+						<p>
+							Check the address under "Account to Rekey". Under "Rekey Method", tap
+							<strong>"Rekey to Wallet Account"</strong>.
+						</p>
+					</li>
+					<li>
+						<p>
+							Under <strong>"Select New Signing Account"</strong>, choose the account from step 1.
+							Only accounts whose keys are in your wallet appear here. Watch accounts and
+							post-quantum accounts aren't listed.
+						</p>
+					</li>
+					<li>
+						<p>
+							Tap <strong>"Rekey Account"</strong>. In "Confirm Rekey Operation", check both
+							addresses.
+						</p>
+					</li>
+					<li>
+						<p>
+							Tap <strong>"Continue"</strong> and unlock your wallet with your PIN, passphrase, or biometrics.
+						</p>
 					</li>
 				</ol>
 
@@ -200,17 +221,12 @@
 
 				<h2>How to Rekey to a Ledger Account</h2>
 
-				<p>Follow these steps to rekey your account to a Ledger hardware wallet:</p>
-
 				<ol>
 					<li>
+						<p><strong>Make sure the Ledger account is in your wallet.</strong></p>
 						<p>
-							<strong>Ensure you have the Ledger Account you want to rekey to in your wallet</strong
-							>
-						</p>
-						<p>
-							You can import it from your Ledger using the "I already have an account" > "Pair
-							Ledger device" option. See how to
+							To add it, tap the account selector at the top of the Home Screen. Tap "Add", then
+							"Connect Ledger". See how to
 							<a href="/support/ledger" class="text-primary-600 hover:text-primary-700"
 								>set up your Ledger device</a
 							>.
@@ -218,45 +234,47 @@
 					</li>
 					<li>
 						<p>
-							<strong>Find the account you want to rekey</strong> in your accounts list and tap on it
+							Use the <strong>account selector</strong> at the top of the Home Screen to switch to the
+							account you want to rekey.
 						</p>
 					</li>
 					<li>
-						<p><strong>Tap the three-dot icon "More"</strong> in the account details screen</p>
+						<p>
+							Open <strong>Settings</strong>. Under Account, tap <strong>"Rekey Account"</strong>.
+						</p>
 					</li>
 					<li>
-						<p><strong>Select "Rekey to Ledger Account"</strong> from the menu options</p>
+						<p>
+							Check the address under "Account to Rekey". Under "Rekey Method", tap
+							<strong>"Rekey to Ledger Device"</strong>.
+						</p>
 					</li>
 					<li>
-						<p><strong>Read the information and tap "Start Process"</strong></p>
+						<p>If your Ledger isn't connected, tap <strong>"Connect Ledger"</strong>.</p>
 						<div
 							class="my-3 border-l-4 border-primary-400 bg-primary-50 p-4 dark:border-primary-700 dark:bg-primary-900/20"
 						>
 							<p class="text-sm text-primary-700">
-								<strong>Tip:</strong> Ensure your Ledger is turned on, the Algorand app is open, and
-								Bluetooth is enabled (for Nano X, Stax, or Flex).
+								<strong>Tip:</strong> Keep your Ledger on and unlocked with the Algorand app open, even
+								on Voi. Turn on Bluetooth for a Nano X, Stax, or Flex.
 							</p>
 						</div>
 					</li>
 					<li>
-						<p><strong>Select your Ledger device</strong> from the list of available devices</p>
-					</li>
-					<li>
-						<p><strong>Select the account inside the Ledger</strong> you want to rekey to</p>
-					</li>
-					<li>
-						<p><strong>Review the summary</strong> and tap "Confirm Rekeying"</p>
+						<p>Choose your Ledger account and tap <strong>"Rekey to Ledger"</strong>.</p>
 					</li>
 					<li>
 						<p>
-							<strong>Authorize the transaction on your Ledger device</strong> by following the prompts
+							Check both addresses. Tap <strong>"Continue"</strong> and unlock your wallet with your
+							PIN, passphrase, or biometrics.
 						</p>
 					</li>
 				</ol>
 
 				<p>
-					Your account is now rekeyed, and all transactions will be signed by the rekeyed-to Ledger
-					account (the "authorized account").
+					The account's current key approves the rekey. You'll only see an approval request on a
+					Ledger if a Ledger already controls the account. After the rekey, you'll approve every
+					transaction on your Ledger.
 				</p>
 
 				<div
@@ -292,19 +310,35 @@
 				<h2>Undoing a Rekey</h2>
 
 				<p>
-					Currently, there is no direct "undo rekey" feature in Voi Wallet. However, you can
-					effectively reverse a rekey by rekeying the account again to a new or different account.
+					Your wallet needs both the account that signs now and the original account with its own
+					key. If the original account is missing, import it with its recovery phrase. If it's only
+					a watch account, delete the watch account first, then import it with its recovery phrase.
 				</p>
-
-				<p>To return control to the original account, you would need to:</p>
 
 				<ol>
 					<li>
-						Import the original account using its recovery passphrase (if you don't have it in your
-						wallet)
+						Tap the account selector at the top of the Home Screen and switch to the rekeyed
+						account.
 					</li>
-					<li>Rekey the account to the original account following the standard rekeying process</li>
+					<li>
+						Open <strong>Settings</strong>. Under Account, tap <strong>"Rekey Account"</strong>.
+					</li>
+					<li>
+						Tap <strong>"Remove Rekey (Return to Self)"</strong>. This option appears only while the
+						account is rekeyed.
+					</li>
+					<li>Tap <strong>"Remove Rekey"</strong>, confirm, and unlock your wallet.</li>
 				</ol>
+
+				<p>
+					The account that signs now approves the change. If it's a Ledger account, approve the
+					change on your Ledger.
+				</p>
+
+				<p>
+					Undoing a rekey gives control back to the account's original recovery phrase. If you
+					rekeyed because someone may have seen that phrase, don't undo it.
+				</p>
 
 				<h2>Common Questions</h2>
 
@@ -365,7 +399,7 @@
 					If you have additional questions about rekeying or need further assistance, please visit
 					our <a href="/support" class="text-primary-600 hover:text-primary-700">Support Center</a>
 					or join our
-					<a href="https://discord.gg/voiapp" class="text-primary-600 hover:text-primary-700"
+					<a href="https://discord.gg/vnFbrJrHeW" class="text-primary-600 hover:text-primary-700"
 						>Discord community</a
 					>.
 				</p>
