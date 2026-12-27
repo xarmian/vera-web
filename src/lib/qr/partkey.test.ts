@@ -67,3 +67,11 @@ test('imports online and offline keyreg links, preserving raw plus signs', () =>
 	);
 	assert.equal(parsePartkey('voi://' + address + '?amount=10').count, 0);
 });
+
+test('reports unsupported and repeated key registration parameters', () => {
+	const link = 'voi://' + address + '?type=keyreg';
+	assert.deepEqual(parsePartkey(link + '&fee=1000&note=hello').unsupported, ['fee', 'note']);
+	assert.deepEqual(parsePartkey(link + '&voteKey=abc').unsupported, ['voteKey']);
+	assert.deepEqual(parsePartkey(link + '&votekey=abc&votekey=def').unsupported, ['votekey']);
+	assert.deepEqual(parsePartkey(link).unsupported, []);
+});
