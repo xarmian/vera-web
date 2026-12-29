@@ -35,6 +35,8 @@ export type Form = Record<KeyField, string> & {
 	note: string;
 	locked: boolean;
 	mode: 'online' | 'offline';
+	/** Filled in from a link, not by hand. */
+	imported?: boolean;
 };
 
 export const defaults: Form = {
@@ -74,6 +76,14 @@ function validChecksum(address: string) {
 	return (buffer & 3) === 0 && checksum.every((byte, i) => byte === bytes[i + 32]);
 }
 
+type TextField = Exclude<keyof Form, 'type' | 'network' | 'token' | 'locked' | 'mode' | 'imported'>;
+
+export function setField(form: Form, field: TextField, value: string) {
+	// Decimals belong to one asset. Kept for another, they would change the amount the payer sees.
+	if (field === 'asset' && value !== form.asset) form.decimals = '';
+	form[field] = value;
+}
+
 type Errors = Partial<Record<keyof Form, string>>;
 
 /** The wallet reads IDs and rounds as JavaScript numbers, so larger ones would change. */
@@ -90,7 +100,9 @@ function paymentParams(form: Form, errors: Errors) {
 		if (!wholeNumber(form.asset) || Number(form.asset) === 0)
 			errors.asset = 'Enter a numeric asset ID above 0.';
 		if (form.amount || form.decimals) {
-			if (!/^\d+$/.test(form.decimals) || Number(form.decimals) > 19) {
+			if (!form.decimals) {
+				errors.decimals = "Enter this token's decimal places. They set the amount the payer sees.";
+			} else if (!/^\d+$/.test(form.decimals) || Number(form.decimals) > 19) {
 				errors.decimals = 'Enter a whole number from 0 to 19.';
 			} else {
 				decimals = Number(form.decimals);

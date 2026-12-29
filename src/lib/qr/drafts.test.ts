@@ -27,3 +27,18 @@ test('online keys keep their account while an empty payment follows the current 
 		network: 'testnet'
 	});
 });
+
+test('an imported offline registration keeps its account and network', () => {
+	const offline: Form = {
+		...defaults,
+		type: 'keyreg',
+		mode: 'offline',
+		network: 'testnet',
+		address: 'A',
+		imported: true
+	};
+	const payment: Form = { ...defaults, address: 'B', amount: '5' };
+	const { drafts, form } = switchDraft({ payment }, offline, 'payment');
+	assert.deepEqual(form, { ...payment, mode: 'offline' });
+	assert.deepEqual(switchDraft(drafts, form, 'keyreg').form, offline);
+});

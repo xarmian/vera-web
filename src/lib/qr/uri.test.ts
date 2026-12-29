@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { sha512_256 } from './sha512_256.ts';
-import { buildUri, defaults, fromFragment, toFragment, type Form } from './uri.ts';
+import { buildUri, defaults, fromFragment, setField, toFragment, type Form } from './uri.ts';
 
 const address = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAY5HFKQ';
 const payment = { ...defaults, address };
@@ -87,6 +87,16 @@ test('asset payments require an ID and use the specified precision only for amou
 		buildUri({ ...asset, amount: '90071992547409.93', decimals: '2' }).uri,
 		base + '?amount=9007199254740993&asset=42'
 	);
+});
+
+test('another asset ID asks for its decimals again', () => {
+	const form: Form = { ...payment, token: 'other', asset: '42', decimals: '6', amount: '1' };
+	assert.equal(buildUri(form).uri, base + '?amount=1000000&asset=42');
+	setField(form, 'asset', '43');
+	assert.equal(buildUri(form).uri, '');
+	assert.ok(buildUri(form).errors.decimals);
+	setField(form, 'decimals', '2');
+	assert.equal(buildUri(form).uri, base + '?amount=100&asset=43');
 });
 
 test('payment text is escaped and locked notes use xnote', () => {
