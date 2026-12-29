@@ -67,8 +67,8 @@
 						<div class="ml-3">
 							<p class="text-sm text-primary-700 dark:text-primary-300">
 								<strong class="dark:text-primary-300">Important:</strong> If you lose your device or
-								reinstall the app, you'll need your recovery phrase to restore your account. Keep it
-								safe.
+								reinstall the app, you'll need your recovery phrase, or an encrypted backup and its password,
+								to restore your account. Keep them safe.
 							</p>
 						</div>
 					</div>
@@ -96,10 +96,7 @@
 				</p>
 
 				<h2>Why is Your Recovery Phrase Important?</h2>
-				<p>
-					Your recovery phrase is the <strong class="dark:text-white">only way</strong> to restore access
-					to your account if:
-				</p>
+				<p>Your recovery phrase restores access to your account if:</p>
 				<ul>
 					<li>You lose your mobile device</li>
 					<li>Your device gets damaged</li>
@@ -129,12 +126,31 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-red-700 dark:text-red-300">
-								<strong class="dark:text-red-300">Warning:</strong> If you lose both your recovery phrase
-								and your device, you'll permanently lose access to that account and its funds.
+								<strong class="dark:text-red-300">Warning:</strong> If you lose your device, your recovery
+								phrase, and any encrypted backup of the account, you'll permanently lose access to that
+								account and its funds.
 							</p>
 						</div>
 					</div>
 				</div>
+
+				<h2 id="encrypted-backup">Restoring From an Encrypted Backup</h2>
+				<p>
+					In Settings, <strong class="dark:text-white">Backup Wallet</strong> saves an encrypted file
+					with the keys of the accounts in your wallet at that time. To restore them, you need the file
+					and the password you chose for it.
+				</p>
+				<p>
+					On a new phone, tap <strong class="dark:text-white">or restore from backup</strong> on the
+					welcome screen. If you already use Voi Wallet there, open
+					<strong class="dark:text-white">Settings</strong>
+					and tap <strong class="dark:text-white">Restore from Backup</strong>.
+				</p>
+				<p>
+					Accounts you add later aren't in an older backup file. Ledger and air-gapped accounts come
+					back without keys, because their keys stay on the Ledger or signer. Still keep each
+					recovery phrase: a backup is no use without its password.
+				</p>
 
 				<h2>How to Secure Your Recovery Phrase</h2>
 				<p>Follow these best practices to keep your recovery phrase secure:</p>
