@@ -2,7 +2,15 @@
 	import { onMount, tick } from 'svelte';
 	import Coast from '$lib/components/Coast.svelte';
 	import Result from '$lib/components/qr/Result.svelte';
-	import { buildUri, defaults, fromFragment, keyLabels, networks, type Form } from '$lib/qr/uri';
+	import {
+		buildUri,
+		defaults,
+		fromFragment,
+		keyLabels,
+		networks,
+		setField,
+		type Form
+	} from '$lib/qr/uri';
 	import { switchDraft, type Drafts } from '$lib/qr/drafts';
 	import { parsePartkey } from '$lib/qr/partkey';
 
@@ -47,7 +55,7 @@
 	function restoreLink() {
 		if (!location.hash.includes('=')) return;
 		const restored = fromFragment(location.hash);
-		form = restored ?? { ...defaults };
+		form = restored ? { ...restored, imported: true } : { ...defaults };
 		drafts = {};
 		touched = {};
 		resetEditor();
@@ -74,6 +82,12 @@
 		delete touched.decimals;
 	}
 
+	function edit(field: Field, value: string) {
+		const { decimals } = form;
+		setField(form, field, value);
+		if (decimals && !form.decimals) touched.decimals = true;
+	}
+
 	function error(field: Field) {
 		return (attempted || touched[field]) && result.errors[field];
 	}
@@ -98,7 +112,7 @@
 			return;
 		}
 		if (fields.mode === 'offline') selectDraft('keyreg', 'offline');
-		form = { ...defaults, type: 'keyreg', network: form.network, ...fields };
+		form = { ...defaults, type: 'keyreg', network: form.network, ...fields, imported: true };
 		markFilled();
 		if (count > 1) pasteStatus = `Found ${count} keys. Used the one with the highest last round. `;
 		if (missing.length)
@@ -138,7 +152,7 @@
 			id={field}
 			{placeholder}
 			inputmode={mode}
-			bind:value={form[field]}
+			bind:value={() => form[field], (value) => edit(field, value)}
 			onblur={() => {
 				form[field] = form[field].trim();
 				touched[field] = true;
@@ -305,8 +319,12 @@
 						{@render message('note')}
 						<label class="toggle">
 							<input type="checkbox" role="switch" bind:checked={form.locked} />
-							Lock the note
+							Keep the payer from editing this note
 						</label>
+						<p class="help">
+							Notes are public on the blockchain once the payment is sent, so leave out anything
+							private.
+						</p>
 					</div>
 				{:else if registration && form.mode === 'online'}
 					{#each keys as key (key)}
