@@ -67,8 +67,13 @@
 						</div>
 						<div class="ml-3">
 							<p class="text-sm text-primary-700 dark:text-primary-300">
-								<strong class="dark:text-primary-300">Before You Begin:</strong> Have the account's 25-word
-								recovery phrase ready.
+								<strong class="dark:text-primary-300">Before You Begin:</strong> Have the account's
+								25-word recovery phrase ready. Have an encrypted backup from Voi Wallet instead? See
+								<a
+									href="/support/passphrase#encrypted-backup"
+									class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+									>Restoring from an encrypted backup</a
+								>.
 							</p>
 						</div>
 					</div>

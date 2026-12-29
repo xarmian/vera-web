@@ -108,9 +108,13 @@
 								How do I recover my wallet if I lose my device?
 							</h3>
 							<p class="mt-2">
-								Your wallet can be recovered using your recovery phrase (also known as a seed
-								phrase). It's crucial that you back up this phrase securely when you first create
-								your wallet.
+								Import each account with its own recovery phrase, or restore an encrypted backup you
+								made in Voi Wallet. Each account you create has its own phrase, so back up every
+								one. <a
+									href="/support/passphrase#which-accounts"
+									class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+									>Learn which accounts a phrase restores</a
+								>.
 							</p>
 						</div>
 					</div>

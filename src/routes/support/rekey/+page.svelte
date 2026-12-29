@@ -311,8 +311,34 @@
 
 				<p>
 					Your wallet needs both the account that signs now and the original account with its own
-					key. If the original account is missing, import it with its recovery phrase. If it's only
-					a watch account, delete the watch account first, then import it with its recovery phrase.
+					key. If the original account is missing, add it the way its key is kept:
+				</p>
+
+				<ul>
+					<li>
+						<strong>Recovery phrase:</strong>
+						<a href="/support/recover-account" class="text-primary-600 hover:text-primary-700"
+							>import the account</a
+						> with its phrase.
+					</li>
+					<li>
+						<strong>Ledger:</strong>
+						<a href="/support/ledger" class="text-primary-600 hover:text-primary-700"
+							>import the account</a
+						> from that Ledger.
+					</li>
+					<li>
+						<strong>Air-gapped signer:</strong>
+						<a href="/support/airgap" class="text-primary-600 hover:text-primary-700"
+							>pair the account</a
+						> with your signer.
+					</li>
+				</ul>
+
+				<p>
+					If the account is in your wallet only as a watch account, or was added by "Search for
+					Rekeyed Accounts", delete it from the account list first (tap the trash icon), then add it
+					as above. Your assets stay where they are.
 				</p>
 
 				<ol>
@@ -327,17 +353,21 @@
 						Tap <strong>"Remove Rekey (Return to Self)"</strong>. This option appears only while the
 						account is rekeyed.
 					</li>
+					<li>
+						If you see <strong>"Verify Airgap Signer"</strong>, tap it first and follow the steps on
+						both devices. It appears when the original account is on an air-gapped signer.
+					</li>
 					<li>Tap <strong>"Remove Rekey"</strong>, confirm, and unlock your wallet.</li>
 				</ol>
 
 				<p>
 					The account that signs now approves the change. If it's a Ledger account, approve the
-					change on your Ledger.
+					change on your Ledger. If it's on an air-gapped signer, sign with your signer.
 				</p>
 
 				<p>
-					Undoing a rekey gives control back to the account's original recovery phrase. If you
-					rekeyed because someone may have seen that phrase, don't undo it.
+					Undoing a rekey gives control back to the account's original key. If you rekeyed because
+					someone may have seen its recovery phrase, don't undo it.
 				</p>
 
 				<h2>Common Questions</h2>

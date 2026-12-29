@@ -543,9 +543,14 @@
 							What if my signer device breaks or is lost?
 						</h3>
 						<p class="mt-2 text-gray-600 dark:text-gray-300">
-							As long as you have your recovery phrase backed up, you can set up a new signer on a
-							different device. Import your accounts using the phrase and re-pair with your online
-							wallet. This is why keeping your phrase backup secure is critical.
+							As long as you have the recovery phrase of each account, you can set up a new signer
+							on a different device. Import each account there with its own phrase. Accounts already
+							in your online wallet keep working, so you don't need to pair them again. Each account
+							you create has its own phrase, so back up <a
+								href="/support/passphrase#which-accounts"
+								class="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300"
+								>every one</a
+							>.
 						</p>
 					</div>
 
