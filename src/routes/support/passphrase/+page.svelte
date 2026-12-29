@@ -103,6 +103,10 @@
 					<li>You need to reinstall the Voi Wallet app</li>
 					<li>You want to access your account on another device</li>
 				</ul>
+				<p>
+					If you rekeyed an account, its own phrase isn't enough to use it. You also need the
+					account that signs for it now.
+				</p>
 
 				<div
 					class="my-6 border-l-4 border-red-400 bg-red-50 p-4 dark:border-red-700 dark:bg-red-900/20"
